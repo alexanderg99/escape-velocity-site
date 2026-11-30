@@ -1,0 +1,5 @@
+# Not part of the website
+images/Site Idea 1.mp4
+*.mp4
+.DS_Store
+.vscode/

@@ -1,0 +1,164 @@
+# =====================================================================
+#  ESCAPE VELOCITY WEBSITE: ALL THE TEXT ON THE HOMEPAGE
+# =====================================================================
+#
+#  HOW TO EDIT
+#  - Each line is   key = value
+#    Change only the part AFTER the "=" sign. Keep the key on the left as it is.
+#  - Lines starting with # are notes for you. The website ignores them.
+#  - [Headings in square brackets] group the text by section. Don't rename them.
+#  - Keep each value on ONE line, however long it is.
+#  - Lines that can repeat (feature, paragraph, card, role) make lists:
+#    add a line to add an item, delete a line to remove one.
+#    In those lines, separate the parts with a vertical bar  |
+#  - Links: write the full address, e.g.  https://store.steampowered.com/app/123
+#    Use  #  if there's no link yet.
+#  - Delete a line completely to fall back to the placeholder text in index.html.
+#
+#  After saving, refresh the browser. (With Live Server this happens automatically.)
+# =====================================================================
+
+
+[company]
+name = Escape Velocity
+legal_name = Escape Velocity Game Tech Ltd
+# Short summary that shows up in Google search results
+description = Escape Velocity Game Tech Ltd is the studio behind Steel Curtain, a realistic armoured warfare game, and Hyperborea, a fantasy open-world RPG.
+
+
+# ---------------------------------------------------------------------
+#  GAME 1: the tank game (amber, left side)
+# ---------------------------------------------------------------------
+[tank]
+name = Steel Curtain
+genre = 5v5 Realistic Armored Warfare
+status = Technical Prototype
+
+# Small text in the top corners of the big split screen
+hero_corner_left = Theatre 01 · Ground war
+hero_corner_right =  
+
+# One or two sentences under the title on the big split screen
+hero_pitch = Experience modern tank warfare gameplay, built by the father of World of Tanks, Slava Makarov.
+
+# Longer description in the game's own section further down the page
+pitch = Command your forces and capture the enemy base to lead your forces to victory!
+
+# Feature list:   feature = Bold title | the rest of the sentence
+feature = [Feature 1] | Realistic, historically accurate tanks
+feature = [Feature 2] | [e.g. full crew roles: commander, gunner, driver, loader.]
+feature = [Feature 3] | [e.g. large maps with terrain, weather and line of sight.]
+feature = [Feature 4] | [e.g. historically accurate vehicles from [era].]
+
+release = [TBA]
+platforms = [PS5, PC]
+players = [Online]
+engine = [Unreal Engine 5]
+
+steam_url = TBA
+discord_url = TBA
+# YouTube video ID: the part after "v=" in the link. Leave empty to show "Trailer coming soon".
+# Example: for https://www.youtube.com/watch?v=abc123XYZ  write  trailer_youtube = abc123XYZ
+trailer_youtube =
+
+
+# ---------------------------------------------------------------------
+#  GAME 2: the sci-fi game (cyan, right side)
+# ---------------------------------------------------------------------
+[scifi]
+name = Hyperborea
+genre = Fantasy open-world
+status = Vertical Slice
+
+hero_corner_left =  
+hero_corner_right = Theatre 02 · Open world
+
+hero_pitch = Explore the History of the Future and the Past
+
+pitch = The Magical Land of Hyperborea awaits you!
+
+feature = [Feature 1] | Discover the stories of eras long ended
+feature = [Feature 2] | Unleash the powers of civilisations past
+feature = [Feature 3] | 
+feature = [Feature 4] | 
+
+release = [TBA]
+platforms = [PS5 / PC]
+players = [Solo]
+engine = [Unreal Engine 5]
+
+steam_url = TBC
+discord_url = TBC
+trailer_youtube = TBC
+
+
+# ---------------------------------------------------------------------
+#  NEWS CARDS
+# ---------------------------------------------------------------------
+[news]
+heading = Latest news
+view_all_url = #
+
+# card = which game | type of post | headline | one-line summary | date | link
+#   "which game" must be:  tank,  scifi  or  studio
+#   That sets the colour and the picture:
+#   tank → images/tank-3.jpg,  scifi → images/scifi-3.jpg,  studio → images/team.jpg
+card = tank | Dev diary | [Dev diary headline] | [One-line summary of the post.] | [YYYY.MM.DD] | #
+card = scifi | World reveal | [World reveal headline] | [One-line summary of the post.] | [YYYY.MM.DD] | #
+card = studio | Recruiting | [Open role] — enlist | [We're growing the team. See open roles below.] | [YYYY.MM.DD] | #careers
+
+
+# ---------------------------------------------------------------------
+#  STUDIO (about us)
+# ---------------------------------------------------------------------
+[studio]
+heading = Two fronts. One arsenal of craft.
+
+# One line per paragraph
+paragraph = [Who you are: Escape Velocity Game Tech Ltd is an independent studio based in [city], founded in [year] by [founders / background].]
+paragraph = [What connects the two games: one is grounded and real, the other is far-future, but both take machines, weapons and combat seriously. Say how you work and what you care about.]
+
+founded = [Year]
+team_size = [N]
+location = [City]
+
+
+# ---------------------------------------------------------------------
+#  CAREERS
+# ---------------------------------------------------------------------
+[careers]
+heading = Careers
+intro = [Why join: a small team, real ownership, two very different games to build. One or two sentences.]
+
+# role = job title | discipline | which game or team | location | full-time / contract | link to the job post
+role = [Role title] | [Engineering] | Steel Meridian | [Location / Remote] | Full-time | #
+role = [Role title] | [Art] | Nova Expanse | [Location / Remote] | Full-time | #
+role = [Role title] | [Design] | Studio | [Location / Remote] | Contract | #
+
+# Shown under the list: "Don't see your role? Send your portfolio to ..."
+email = [careers@yourdomain.com]
+
+
+# ---------------------------------------------------------------------
+#  PRESS & CONTACT
+# ---------------------------------------------------------------------
+[contact]
+heading = Press & contact
+press_email = [press@yourdomain.com]
+business_email = [business@yourdomain.com]
+support_email = [support@yourdomain.com]
+press_kit_text = Logos, key art, screenshots, fact sheets and trailers for both games.
+press_kit_url = #
+
+
+# ---------------------------------------------------------------------
+#  FOOTER: newsletter and social links
+# ---------------------------------------------------------------------
+[footer]
+newsletter_heading = Get mission updates for both games
+newsletter_text = Newsletter and Discord. Launches and playtests only.
+discord_url = #
+steam_url = #
+youtube_url = #
+x_url = #
+privacy_url = #

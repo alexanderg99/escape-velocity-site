@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Velocity Game Tech — Steel Meridian &amp; Nova Expanse</title>
+<meta name="description" content="Escape Velocity Game Tech Ltd — the studio behind Steel Meridian, a realistic armoured warfare game, and Nova Expanse, a sci-fi open world.">
+<link rel="icon" href="images/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0C0E; --panel: #12161A; --panel-line: #262C33; --text: #E6E8E3; --muted: #8A9098; --body: #B4B9B3; --line: #1F242A;
+    --tank: #FFB020; --tank-ink: #14110A; --tank-bg: #1A1810; --tank-soft: #C9B98A;
+    --scifi: #3FE0FF; --scifi-ink: #04121A; --scifi-bg: #070E18; --scifi-soft: #8FD8E8;
+    --display: 'Chakra Petch', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --nav-h: 76px; --pad: 48px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .label { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--muted); }
+  .section-title { margin: 14px 0 0; font-family: var(--display); font-size: clamp(34px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; }
+  .wrap { padding-left: var(--pad); padding-right: var(--pad); }
+  .tank-c { color: var(--tank); } .scifi-c { color: var(--scifi); }
+  .up { text-transform: uppercase; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 20; height: var(--nav-h); padding: 0 var(--pad); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; letter-spacing: .1em; background: rgba(10,12,14,.92); backdrop-filter: blur(10px); }
+  .nav-left, .nav-right { display: flex; gap: 32px; }
+  .nav-right { justify-content: flex-end; }
+  .nav-left a, .nav-right a { transition: opacity .2s; }
+  .nav-left a:hover, .nav-right a:hover { opacity: .7; }
+  .logo { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .logo img { height: 42px; width: auto; }
+  .logo-text { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: .22em; white-space: nowrap; }
+  .menu-btn { display: none; }
+  .mobile-menu { display: none; }
+
+  /* ---------- Buttons ---------- */
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font: 600 15px Inter, sans-serif; color: inherit; background: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.tank-solid { background: var(--tank); color: var(--tank-ink); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  .btn.tank-line { border-color: var(--tank); }
+  .btn.scifi-solid { background: var(--scifi); color: var(--scifi-ink); clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+  .btn.scifi-line { border-color: var(--scifi); }
+  .btn.ghost { border-color: #343B44; }
+  .btn.ghost:hover { border-color: var(--text); }
+  .btn.light { background: var(--text); color: var(--bg); }
+
+  /* ---------- Split hero ---------- */
+  .hero { display: flex; min-height: 720px; height: calc(100vh - var(--nav-h)); position: relative; }
+  .half { flex: 1; position: relative; overflow: hidden; padding: 56px var(--pad); display: flex; flex-direction: column; justify-content: space-between; transition: flex .5s ease; }
+  .hero:hover .half { flex: .85; }
+  .hero .half:hover { flex: 1.15; }
+  .half.tank { background: var(--tank-bg); }
+  .half.scifi { background: var(--scifi-bg); align-items: flex-end; text-align: right; }
+  .half .art, .half .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .half .photo { object-fit: cover; transition: transform 6s ease; }
+  .half:hover .photo { transform: scale(1.04); }
+  .half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.4) 100%); }
+  .half > .top, .half > .copy { position: relative; z-index: 1; }
+  .top { display: flex; justify-content: space-between; width: 100%; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .tank .top { color: var(--tank-soft); } .scifi .top { color: var(--scifi-soft); }
+  .copy { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+  .scifi .copy { align-items: flex-end; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .copy h1, .copy h2 { margin: 0; font-family: var(--display); font-size: clamp(48px, 5.3vw, 80px); line-height: .92; font-weight: 700; text-transform: uppercase; }
+  .copy p { margin: 0; font-size: 17px; line-height: 1.55; color: #D6D3C8; }
+  .copy .ctas { margin-top: 6px; }
+  .scifi .ctas { justify-content: flex-end; }
+  .divider { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(230,232,227,.5); z-index: 2; pointer-events: none; transition: opacity .3s; }
+  .reticle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; transition: opacity .3s; }
+  .hero:hover .divider, .hero:hover .reticle { opacity: 0; }
+  .scroll-cue { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-cue::after { content: ""; width: 1px; height: 28px; background: linear-gradient(var(--muted), transparent); animation: cue 2s ease-in-out infinite; }
+  @keyframes cue { 0%,100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+  /* ---------- Game sections ---------- */
+  .game { padding: 112px var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; border-bottom: 1px solid var(--line); position: relative; }
+  .game.tank { background: linear-gradient(180deg, var(--tank-bg) 0%, var(--bg) 70%); }
+  .game.scifi { background: linear-gradient(180deg, var(--scifi-bg) 0%, var(--bg) 70%); }
+  .game.flip .game-text { order: 2; }
+  .game-text { display: flex; flex-direction: column; gap: 22px; }
+  .game-text h2 { margin: 0; font-family: var(--display); font-size: clamp(44px, 4.6vw, 68px); line-height: .95; font-weight: 700; text-transform: uppercase; }
+  .game-text .pitch { margin: 0; font-size: 18px; line-height: 1.6; color: #D6D3C8; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .features li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--body); }
+  .features li::before { font-size: 12px; line-height: 24px; }
+  .tank .features li::before { content: "▲"; color: var(--tank); }
+  .scifi .features li::before { content: "◆"; color: var(--scifi); }
+  .features strong { color: var(--text); font-weight: 600; }
+  .facts { margin: 4px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--panel-line); }
+  .facts div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--panel-line); }
+  .facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; }
+  .facts dd { margin: 0; font-size: 15px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gallery .shot:first-child { grid-column: 1 / -1; }
+  .shot { all: unset; box-sizing: border-box; aspect-ratio: 16 / 9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; border: 1px solid var(--panel-line); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .shot.has-img { cursor: zoom-in; }
+  .shot.has-img:hover img { transform: scale(1.04); }
+  .tank .shot { background: #22200F; color: var(--tank-soft); }
+  .scifi .shot { background: #0D2233; color: var(--scifi-soft); }
+  .game-index { position: absolute; top: 40px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+  .tank .game-index { left: var(--pad); } .scifi .game-index { right: var(--pad); }
+
+  /* ---------- News ---------- */
+  .news { padding: 96px var(--pad); border-bottom: 1px solid var(--line); }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .more-link { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+  .more-link:hover { opacity: .7; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-line); transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
+  .card:hover { border-color: #4A525C; transform: translateY(-3px); }
+  .thumb { aspect-ratio: 16 / 9; position: relative; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .card-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .card.tank .thumb { background: #22200F; color: var(--tank-soft); } .card.tank .card-tag { color: var(--tank); }
+  .card.scifi .thumb { background: #0D2233; color: var(--scifi-soft); } .card.scifi .card-tag { color: var(--scifi); }
+  .card.studio .thumb { background: #1C2127; color: var(--body); } .card.studio .card-tag { color: var(--body); }
+  .card h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 700; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .card time { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- Studio ---------- */
+  .studio { padding: 112px var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; border-bottom: 1px solid var(--line); }
+  .studio-text { display: flex; flex-direction: column; gap: 20px; }
+  .studio-text p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--body); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+  .stat { border-top: 1px solid var(--panel-line); padding-top: 16px; }
+  .stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; }
+  .stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+  .team-photo { aspect-ratio: 4 / 3; position: relative; background: #1C2127; color: var(--body); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; border: 1px solid var(--panel-line); }
+  .team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .team-photo::before, .team-photo::after { content: ""; position: absolute; width: 22px; height: 22px; border: solid rgba(230,232,227,.6); z-index: 1; }
+  .team-photo::before { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
+  .team-photo::after { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
+
+  /* ---------- Careers ---------- */
+  .careers { padding: 112px var(--pad); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; border-bottom: 1px solid var(--line); }
+  .careers-intro p { margin: 20px 0 0; font-size: 17px; line-height: 1.7; color: var(--body); }
+  .roles { list-style: none; margin: 0; padding: 0; }
+  .roles a { display: grid; grid-template-columns: minmax(0, 1fr) 190px 100px 24px; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--panel-line); transition: padding .2s, background .2s; }
+  .roles li:last-child a { border-bottom: 1px solid var(--panel-line); }
+  .roles a:hover { padding-left: 12px; background: linear-gradient(90deg, rgba(255,255,255,.03), transparent); }
+  .role-title { font-family: var(--display); font-size: 21px; font-weight: 700; }
+  .role-title small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin-top: 4px; }
+  .role-meta { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .role-title small { text-transform: uppercase; }
+  .arrow { font-size: 18px; color: var(--muted); transition: transform .2s, color .2s; }
+  .roles a:hover .arrow { transform: translateX(4px); color: var(--text); }
+  .careers-note { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
+  .careers-note a { color: var(--text); border-bottom: 1px solid currentColor; }
+
+  /* ---------- Press & contact ---------- */
+  .press { padding: 112px var(--pad); border-bottom: 1px solid var(--line); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .contact { background: var(--panel); border: 1px solid var(--panel-line); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .contact h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; }
+  .contact p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); flex: 1; }
+  .contact a.mail { font-family: var(--mono); font-size: 14px; color: var(--text); border-bottom: 1px solid #343B44; align-self: flex-start; padding-bottom: 3px; }
+  .contact a.mail:hover { border-color: var(--text); }
+  .press-kit { margin-top: 20px; padding: 28px; border: 1px dashed #343B44; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .press-kit strong { font-family: var(--display); font-size: 22px; display: block; margin-bottom: 4px; }
+  .press-kit span { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 72px var(--pad) 40px; }
+  .footer-top { display: grid; grid-template-columns: auto 1fr; gap: 72px; align-items: start; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .footer-logo img { width: 220px; height: auto; }
+  .footer-logo .logo-text { font-size: 20px; }
+  .newsletter strong { font-family: var(--display); font-size: 26px; display: block; margin-bottom: 6px; }
+  .newsletter > span { color: var(--muted); font-size: 15px; }
+  .newsletter form { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .newsletter input { width: 320px; max-width: 100%; height: 50px; padding: 0 16px; border: 1px solid #343B44; background: var(--panel); color: var(--text); font-size: 15px; }
+  .newsletter input:focus { border-color: var(--text); outline: none; }
+  .newsletter .btn { height: 50px; padding: 0 24px; }
+  .footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .footer-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); flex-wrap: wrap; }
+  .footer-links a:hover { color: var(--text); }
+  .socials { display: flex; gap: 10px; }
+  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #343B44; color: var(--muted); transition: color .2s, border-color .2s; }
+  .socials a:hover { color: var(--text); border-color: var(--text); }
+  .socials svg { width: 18px; height: 18px; }
+  .copyright { font-family: var(--mono); font-size: 11px; color: #6E747B; }
+
+  /* ---------- Dialogs (trailer + lightbox) ---------- */
+  dialog { padding: 0; border: 0; background: transparent; color: var(--text); width: min(1200px, 92vw); max-height: 92vh; overflow: visible; }
+  dialog::backdrop { background: rgba(4,6,8,.9); backdrop-filter: blur(4px); }
+  dialog[open] { animation: pop .25s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(.97); } }
+  .dialog-close { position: absolute; top: -48px; right: 0; background: none; border: 1px solid #343B44; color: var(--text); font: 500 12px var(--mono); letter-spacing: .14em; padding: 8px 14px; cursor: pointer; }
+  .dialog-close:hover { border-color: var(--text); }
+  .video { aspect-ratio: 16 / 9; background: #000; position: relative; border: 1px solid var(--panel-line); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .slate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .slate b { font-family: var(--display); font-size: clamp(28px, 4vw, 48px); text-transform: uppercase; }
+  .slate span { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--muted); }
+  #lightbox img { width: 100%; max-height: 86vh; object-fit: contain; background: #000; }
+  .dialog-caption { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+
+  /* ---------- Warning shown only when content.txt can't be read ---------- */
+  .file-warning { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; padding: 16px 20px; background: #3A1F10; border: 1px solid var(--tank); color: var(--text); font-size: 14px; line-height: 1.5; display: flex; gap: 16px; align-items: flex-start; }
+  .file-warning b { color: var(--tank); }
+  .file-warning button { margin-left: auto; background: none; border: 1px solid currentColor; color: inherit; cursor: pointer; padding: 4px 10px; font: inherit; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Tablet / phone ---------- */
+  @media (max-width: 1100px) {
+    .nav-left, .nav-right { gap: 20px; font-size: 12px; }
+    .game, .studio, .careers { gap: 48px; }
+    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    :root { --pad: 20px; --nav-h: 64px; }
+    .nav { grid-template-columns: 1fr auto; }
+    .nav-left, .nav-right { display: none; }
+    .logo { justify-content: flex-start; }
+    .logo img { height: 34px; }
+    .logo-text { font-size: 15px; }
+    .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid #343B44; color: var(--text); cursor: pointer; }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .mobile-menu { position: fixed; inset: var(--nav-h) 0 auto 0; z-index: 19; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--pad) 24px; flex-direction: column; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .hero { flex-direction: column; height: auto; }
+    .half { min-height: 540px; padding: 32px var(--pad); }
+    .hero:hover .half, .hero .half:hover { flex: 1; }
+    .divider, .reticle, .scroll-cue { display: none; }
+    .game, .studio, .careers { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 72px; }
+    .game.flip .game-text { order: 0; }
+    .game-index { top: 28px; }
+    .news, .press { padding-top: 72px; padding-bottom: 72px; }
+    .cards, .contact-grid { grid-template-columns: 1fr; }
+    .roles a { grid-template-columns: 1fr 24px; gap: 12px; }
+    .roles .role-meta { display: none; }
+    .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    .newsletter input { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  TEXT: almost all wording on this page comes from content.txt. Edit that file, not this one.
+  The text written below is only the fallback, used if content.txt can't be loaded.
+  (Elements marked data-t, data-href, data-mail etc. are filled from content.txt.)
+
+  IMAGES: put these files in the "images" folder next to this HTML file.
+  If a file is missing, the page shows a built-in placeholder instead.
+    images/logo-mark.png    EV circle mark, light on transparent (nav + favicon)
+    images/logo-white.png   full logo lockup, light on transparent (footer)
+    images/tank-hero.jpg    tank game key art, landscape ~1920x1080
+    images/scifi-hero.jpg   sci-fi game key art, landscape ~1920x1080
+    images/tank-1.jpg  tank-2.jpg  tank-3.jpg     tank game screenshots (16:9)
+    images/scifi-1.jpg scifi-2.jpg scifi-3.jpg    sci-fi game screenshots (16:9)
+    images/team.jpg         team / studio photo (4:3 or 16:9)
+-->
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-left">
+    <a href="#tank" class="tank-c">▲ <span data-t="tank.name" class="up">STEEL MERIDIAN</span></a>
+    <a href="#scifi" class="scifi-c">◆ <span data-t="scifi.name" class="up">NOVA EXPANSE</span></a>
+  </div>
+  <a href="#top" class="logo" data-aria="{company.name} — home" aria-label="Escape Velocity — home">
+    <img src="images/logo-mark.png" alt="" onerror="this.remove()">
+    <span class="logo-text up" data-t="company.name">ESCAPE VELOCITY</span>
+  </a>
+  <div class="nav-right">
+    <a href="#studio">STUDIO</a><a href="#news">NEWS</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+  </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#tank" class="tank-c">▲ <span data-t="tank.name" class="up">STEEL MERIDIAN</span></a>
+  <a href="#scifi" class="scifi-c">◆ <span data-t="scifi.name" class="up">NOVA EXPANSE</span></a>
+  <a href="#studio">STUDIO</a><a href="#news">NEWS</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+</div>
+
+<main id="top">
+
+<!-- ================= SPLIT HERO ================= -->
+<section class="hero" aria-label="Our games">
+  <!-- ===== Game 1: tank ===== -->
+  <article class="half tank" id="tank-hero">
+    <svg class="art" aria-hidden="true" viewBox="0 0 720 780" preserveAspectRatio="xMidYMax slice">
+      <rect width="720" height="780" fill="#1A1810"/>
+      <path d="M0 560 L180 520 L360 545 L540 510 L720 535 L720 780 L0 780 Z" fill="#2B2717"/>
+      <g transform="translate(150 400)" fill="#0D0C08">
+        <rect x="150" y="40" width="300" height="10" rx="3"/><path d="M60 60 L120 20 L250 20 L280 60 Z"/>
+        <path d="M0 70 L360 70 L340 120 L20 120 Z"/><rect x="10" y="118" width="350" height="44" rx="22"/>
+      </g>
+    </svg>
+    <img class="photo" src="images/tank-hero.jpg" alt="" onerror="this.remove()">
+    <div class="top"><span data-t="tank.hero_corner_left">Theatre 01 · Ground war</span><span data-t="tank.hero_corner_right">[Grid ref]</span></div>
+    <div class="copy">
+      <span class="eyebrow tank-c" data-t="{tank.genre} · {tank.status}">Realistic armoured warfare · [Status]</span>
+      <h1 data-lines="tank.name">Steel<br>Meridian</h1>
+      <p data-t="tank.hero_pitch">[Pitch: real armour, real ballistics — what makes it different.]</p>
+      <div class="ctas">
+        <a href="#" class="btn tank-solid" data-href="tank.steam_url">Wishlist on Steam</a>
+        <button type="button" class="btn tank-line" data-trailer="tank">▶ Trailer</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== Game 2: sci-fi open world ===== -->
+  <article class="half scifi" id="scifi-hero">
+    <svg class="art" aria-hidden="true" viewBox="0 0 720 780" preserveAspectRatio="xMidYMid slice">
+      <rect width="720" height="780" fill="#070E18"/>
+      <circle cx="300" cy="330" r="150" fill="#0F2A40"/>
+      <ellipse cx="300" cy="330" rx="250" ry="44" fill="none" stroke="#3FE0FF" stroke-width="2" opacity=".7"/>
+      <circle cx="560" cy="210" r="34" fill="#16405C"/>
+      <path d="M0 610 L120 560 L210 590 L330 520 L470 600 L600 550 L720 590 L720 780 L0 780 Z" fill="#0B1A2A"/>
+    </svg>
+    <img class="photo" src="images/scifi-hero.jpg" alt="" onerror="this.remove()">
+    <div class="top"><span data-t="scifi.hero_corner_left">[Sector]</span><span data-t="scifi.hero_corner_right">Theatre 02 · Open world</span></div>
+    <div class="copy">
+      <span class="eyebrow scifi-c" data-t="{scifi.genre} · {scifi.status}">Sci-fi open world · [Status]</span>
+      <h2 data-lines="scifi.name">Nova<br>Expanse</h2>
+      <p data-t="scifi.hero_pitch">[Pitch: the world, what you pilot, what you fight.]</p>
+      <div class="ctas">
+        <button type="button" class="btn scifi-line" data-trailer="scifi">▶ Trailer</button>
+        <a href="#" class="btn scifi-solid" data-href="scifi.steam_url">Wishlist on Steam</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="divider"></div>
+  <svg class="reticle" aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#E6E8E3" stroke-width="1.5">
+    <circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="4" fill="#E6E8E3"/><path d="M60 4 V30 M60 90 V116 M4 60 H30 M90 60 H116"/>
+  </svg>
+  <a href="#tank" class="scroll-cue">SCROLL</a>
+</section>
+
+<!-- ================= GAME 1 ================= -->
+<section class="game tank" id="tank" aria-labelledby="tank-title">
+  <span class="game-index">01 / 02</span>
+  <div class="game-text reveal">
+    <span class="eyebrow tank-c" data-t="Theatre 01 · {tank.genre}">Theatre 01 · Realistic armoured warfare</span>
+    <h2 id="tank-title" data-t="tank.name">Steel Meridian</h2>
+    <p class="pitch" data-t="tank.pitch">[Two or three sentences that sell the game. Who you play, where the war is, and why every shot matters.]</p>
+    <ul class="features" data-features="tank.feature">
+      <li><span><strong>[Feature 1]</strong> — [e.g. penetration and armour modelled per plate, per angle.]</span></li>
+      <li><span><strong>[Feature 2]</strong> — [e.g. full crew roles: commander, gunner, driver, loader.]</span></li>
+      <li><span><strong>[Feature 3]</strong> — [e.g. large maps with terrain, weather and line of sight.]</span></li>
+      <li><span><strong>[Feature 4]</strong> — [e.g. historically accurate vehicles from [era].]</span></li>
+    </ul>
+    <dl class="facts">
+      <div><dt>STATUS</dt><dd data-t="tank.status">[In development]</dd></div>
+      <div><dt>RELEASE</dt><dd data-t="tank.release">[TBA]</dd></div>
+      <div><dt>PLATFORMS</dt><dd data-t="tank.platforms">[PC]</dd></div>
+      <div><dt>PLAYERS</dt><dd data-t="tank.players">[1–N, online]</dd></div>
+      <div><dt>ENGINE</dt><dd data-t="tank.engine">[Engine]</dd></div>
+    </dl>
+    <div class="ctas">
+      <a href="#" class="btn tank-solid" data-href="tank.steam_url">Wishlist on Steam</a>
+      <button type="button" class="btn tank-line" data-trailer="tank">▶ Watch trailer</button>
+      <a href="#" class="btn ghost" data-href="tank.discord_url">Join Discord</a>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <button type="button" class="shot">KEY ART<img src="images/tank-hero.jpg" alt="Steel Meridian key art" data-alt="{tank.name} key art" onerror="this.remove()"></button>
+    <button type="button" class="shot">SCREENSHOT 1<img src="images/tank-1.jpg" alt="Steel Meridian screenshot 1" data-alt="{tank.name} screenshot 1" onerror="this.remove()"></button>
+    <button type="button" class="shot">SCREENSHOT 2<img src="images/tank-2.jpg" alt="Steel Meridian screenshot 2" data-alt="{tank.name} screenshot 2" onerror="this.remove()"></button>
+  </div>
+</section>
+
+<!-- ================= GAME 2 ================= -->
+<section class="game scifi flip" id="scifi" aria-labelledby="scifi-title">
+  <span class="game-index">02 / 02</span>
+  <div class="game-text reveal">
+    <span class="eyebrow scifi-c" data-t="Theatre 02 · {scifi.genre}">Theatre 02 · Sci-fi open world</span>
+    <h2 id="scifi-title" data-t="scifi.name">Nova Expanse</h2>
+    <p class="pitch" data-t="scifi.pitch">[Two or three sentences that sell the world. Where it is, what you pilot, what you fight, and what you are trying to survive.]</p>
+    <ul class="features" data-features="scifi.feature">
+      <li><span><strong>[Feature 1]</strong> — [e.g. a seamless open world: [size] km² of [terrain].]</span></li>
+      <li><span><strong>[Feature 2]</strong> — [e.g. pilot, customise and repair your own machines.]</span></li>
+      <li><span><strong>[Feature 3]</strong> — [e.g. factions that remember what you did.]</span></li>
+      <li><span><strong>[Feature 4]</strong> — [e.g. solo or co-op with up to [N] friends.]</span></li>
+    </ul>
+    <dl class="facts">
+      <div><dt>STATUS</dt><dd data-t="scifi.status">[In development]</dd></div>
+      <div><dt>RELEASE</dt><dd data-t="scifi.release">[TBA]</dd></div>
+      <div><dt>PLATFORMS</dt><dd data-t="scifi.platforms">[PC / Console]</dd></div>
+      <div><dt>PLAYERS</dt><dd data-t="scifi.players">[Solo / co-op]</dd></div>
+      <div><dt>ENGINE</dt><dd data-t="scifi.engine">[Engine]</dd></div>
+    </dl>
+    <div class="ctas">
+      <a href="#" class="btn scifi-solid" data-href="scifi.steam_url">Wishlist on Steam</a>
+      <button type="button" class="btn scifi-line" data-trailer="scifi">▶ Watch trailer</button>
+      <a href="#" class="btn ghost" data-href="scifi.discord_url">Join Discord</a>
+    </div>
+  </div>
+  <div class="gallery reveal">
+    <button type="button" class="shot">KEY ART<img src="images/scifi-hero.jpg" alt="Nova Expanse key art" data-alt="{scifi.name} key art" onerror="this.remove()"></button>
+    <button type="button" class="shot">SCREENSHOT 1<img src="images/scifi-1.jpg" alt="Nova Expanse screenshot 1" data-alt="{scifi.name} screenshot 1" onerror="this.remove()"></button>
+    <button type="button" class="shot">SCREENSHOT 2<img src="images/scifi-2.jpg" alt="Nova Expanse screenshot 2" data-alt="{scifi.name} screenshot 2" onerror="this.remove()"></button>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="news" id="news" aria-labelledby="news-title">
+  <div class="section-head">
+    <div><span class="label">// DISPATCHES</span><h2 class="section-title" id="news-title" data-t="news.heading">Latest news</h2></div>
+    <a href="#" class="more-link" data-href="news.view_all_url">VIEW ALL NEWS →</a>
+  </div>
+  <div class="cards" id="news-cards">
+    <a href="#" class="card tank reveal">
+      <div class="thumb">SCREENSHOT<img src="images/tank-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="card-body"><span class="card-tag">Steel Meridian · Dev diary</span><h3>[Dev diary headline]</h3><p>[One-line summary of the post.]</p><time>[YYYY.MM.DD]</time></div>
+    </a>
+    <a href="#" class="card scifi reveal">
+      <div class="thumb">SCREENSHOT<img src="images/scifi-3.jpg" alt="" onerror="this.remove()"></div>
+      <div class="card-body"><span class="card-tag">Nova Expanse · World reveal</span><h3>[World reveal headline]</h3><p>[One-line summary of the post.]</p><time>[YYYY.MM.DD]</time></div>
+    </a>
+    <a href="#careers" class="card studio reveal">
+      <div class="thumb">TEAM PHOTO<img src="images/team.jpg" alt="" onerror="this.remove()"></div>
+      <div class="card-body"><span class="card-tag">Studio · Recruiting</span><h3>[Open role] — enlist</h3><p>[We're growing the team. See open roles below.]</p><time>[YYYY.MM.DD]</time></div>
+    </a>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section class="studio" id="studio" aria-labelledby="studio-title">
+  <div class="studio-text reveal">
+    <span class="label">// THE STUDIO</span>
+    <h2 class="section-title" id="studio-title" data-t="studio.heading">Two fronts. One arsenal of craft.</h2>
+    <div class="studio-paras" id="studio-paras" style="display:contents">
+      <p>[Who you are: Escape Velocity Game Tech Ltd is an independent studio based in [city], founded in [year] by [founders / background].]</p>
+      <p>[What connects the two games: one is grounded and real, the other is far-future, but both take machines, weapons and combat seriously. Say how you work and what you care about.]</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-t="studio.founded">[Year]</b><span>FOUNDED</span></div>
+      <div class="stat"><b data-t="studio.team_size">[N]</b><span>DEVELOPERS</span></div>
+      <div class="stat"><b data-t="studio.location">[City]</b><span>HEADQUARTERS</span></div>
+    </div>
+  </div>
+  <div class="team-photo reveal">TEAM PHOTO<img src="images/team.jpg" alt="The Escape Velocity team" data-alt="The {company.name} team" onerror="this.remove()"></div>
+</section>
+
+<!-- ================= CAREERS ================= -->
+<section class="careers" id="careers" aria-labelledby="careers-title">
+  <div class="careers-intro reveal">
+    <span class="label">// ENLIST</span>
+    <h2 class="section-title" id="careers-title" data-t="careers.heading">Careers</h2>
+    <p data-t="careers.intro">[Why join: a small team, real ownership, two very different games to build. One or two sentences.]</p>
+  </div>
+  <div class="reveal">
+    <ul class="roles" id="roles">
+      <li><a href="#"><span class="role-title">[Role title]<small>[Engineering] · Steel Meridian</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Full-time</span><span class="arrow">→</span></a></li>
+      <li><a href="#"><span class="role-title">[Role title]<small>[Art] · Nova Expanse</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Full-time</span><span class="arrow">→</span></a></li>
+      <li><a href="#"><span class="role-title">[Role title]<small>[Design] · Studio</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Contract</span><span class="arrow">→</span></a></li>
+    </ul>
+    <p class="careers-note">Don't see your role? Send your portfolio to <a href="mailto:" data-mail="careers.email">[careers@yourdomain.com]</a>.</p>
+  </div>
+</section>
+
+<!-- ================= PRESS & CONTACT ================= -->
+<section class="press" id="press" aria-labelledby="press-title">
+  <div class="section-head">
+    <div><span class="label">// COMMS CHANNEL</span><h2 class="section-title" id="press-title" data-t="contact.heading">Press &amp; contact</h2></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact reveal">
+      <span class="label">01</span><h3>Press &amp; media</h3>
+      <p>Review keys, interviews, assets and coverage enquiries.</p>
+      <a class="mail" href="mailto:" data-mail="contact.press_email">[press@yourdomain.com]</a>
+    </div>
+    <div class="contact reveal">
+      <span class="label">02</span><h3>Business</h3>
+      <p>Publishing, partnerships, platform and investment enquiries.</p>
+      <a class="mail" href="mailto:" data-mail="contact.business_email">[business@yourdomain.com]</a>
+    </div>
+    <div class="contact reveal">
+      <span class="label">03</span><h3>Player support</h3>
+      <p>Bugs, account issues and playtest access for both games.</p>
+      <a class="mail" href="mailto:" data-mail="contact.support_email">[support@yourdomain.com]</a>
+    </div>
+  </div>
+  <div class="press-kit reveal">
+    <div><strong>Press kit</strong><span data-t="contact.press_kit_text">Logos, key art, screenshots, fact sheets and trailers for both games.</span></div>
+    <a href="#" class="btn light" data-href="contact.press_kit_url">↓ Download press kit (.zip)</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <a href="#top" class="footer-logo" aria-label="Back to top">
+      <img src="images/logo-white.png" alt="Escape Velocity Game Tech Ltd" data-alt="{company.legal_name}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-text',textContent:'ESCAPE VELOCITY'}))">
+    </a>
+    <div class="newsletter">
+      <strong data-t="footer.newsletter_heading">Get mission updates for both games</strong>
+      <span data-t="footer.newsletter_text">Newsletter and Discord. Launches and playtests only.</span>
+      <!-- TODO: connect this form to your mailing list provider (Mailchimp, Buttondown, etc.). It only shows a confirmation for now. -->
+      <form id="newsletter">
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        <button type="submit" class="btn light">Subscribe</button>
+        <a href="#" class="btn ghost" data-href="footer.discord_url">Join Discord</a>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <a href="#tank" data-t="tank.name" class="up">STEEL MERIDIAN</a><a href="#scifi" data-t="scifi.name" class="up">NOVA EXPANSE</a><a href="#studio">STUDIO</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+      <a href="#" data-href="footer.privacy_url">PRIVACY</a>
+    </div>
+    <div class="socials">
+      <a href="#" data-href="footer.steam_url" aria-label="Steam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="8" r="3.2"/><circle cx="8.5" cy="15.5" r="2.4"/><path d="M2 12.5l5 2M10.4 13.8l3.6-3.2"/></svg></a>
+      <a href="#" data-href="footer.youtube_url" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+      <a href="#" data-href="footer.x_url" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      <a href="#" data-href="footer.discord_url" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 6.5c3.3-1.3 6.7-1.3 10 0 1.8 2.8 2.6 5.8 2.5 9.2-1.6 1.2-3.2 2-4.9 2.3l-1-1.8M7 6.5c-1.8 2.8-2.6 5.8-2.5 9.2 1.6 1.2 3.2 2 4.9 2.3l1-1.8M8 15c2.6 1.1 5.4 1.1 8 0"/><circle cx="9.4" cy="11.8" r="1.1" fill="currentColor"/><circle cx="14.6" cy="11.8" r="1.1" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+  <p class="copyright">© <span id="year">2026</span> <span data-t="company.legal_name">Escape Velocity Game Tech Ltd</span>. All rights reserved.</p>
+</footer>
+
+<!-- ================= TRAILER POPUP ================= -->
+<dialog id="trailer" aria-label="Trailer">
+  <button type="button" class="dialog-close" data-close>CLOSE ✕</button>
+  <div class="video">
+    <iframe title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
+    <div class="slate"><b></b><span>TRAILER COMING SOON</span></div>
+  </div>
+</dialog>
+
+<!-- ================= SCREENSHOT LIGHTBOX ================= -->
+<dialog id="lightbox" aria-label="Screenshot">
+  <button type="button" class="dialog-close" data-close>CLOSE ✕</button>
+  <img src="" alt="">
+  <p class="dialog-caption"></p>
+</dialog>
+
+<script>
+  // =====================================================================
+  //  TEXT LOADING: reads content.txt and puts its text into the page.
+  //  You shouldn't need to change anything here. Edit content.txt instead.
+  // =====================================================================
+  const CONTENT_FILE = 'content.txt';
+  let CONTENT = {};                                       // filled once content.txt loads
+
+  // "key = value" lines → { "section.key": [value, value, ...] }
+  function parseContent(txt) {
+    const data = {};
+    let section = '';
+    for (const raw of txt.replace(/^﻿/, '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const head = line.match(/^\[(.+)\]$/);
+      if (head) { section = head[1].trim().toLowerCase(); continue; }
+      const eq = line.indexOf('=');
+      if (eq < 0) continue;
+      const key = (section ? section + '.' : '') + line.slice(0, eq).trim().toLowerCase();
+      (data[key] ||= []).push(line.slice(eq + 1).trim());
+    }
+    return data;
+  }
+  const one = key => (CONTENT[key] || [])[0];           // first value, or undefined
+  const all = key => (CONTENT[key] || []).filter(Boolean);
+  const parts = (value, n) => { const p = value.split('|').map(s => s.trim()); while (p.length < n) p.push(''); return p; };
+
+  // "{tank.genre} · {tank.status}" → filled text, or null if a value is missing or empty
+  function fill(template) {
+    if (!template.includes('{')) return one(template) || null;
+    let ok = true;
+    const out = template.replace(/\{([\w.]+)\}/g, (_, k) => { const v = one(k); if (!v) ok = false; return v || ''; });
+    return ok ? out : null;
+  }
+  // Never let a link from the text file run code
+  // "TBA", "TBC", "TBD", "#" or empty = not decided yet
+  const notSet = v => !v || /^(#|tba|tbc|tbd|n\/?a|-)$/i.test(v.trim());
+  const safeUrl = u => (notSet(u) || /^\s*(javascript|data|vbscript):/i.test(u)) ? '#' : u.trim();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function applyContent() {
+    document.querySelectorAll('[data-t]').forEach(e => { const v = fill(e.dataset.t); if (v != null) e.textContent = v; });
+    document.querySelectorAll('[data-alt]').forEach(e => { const v = fill(e.dataset.alt); if (v != null) e.alt = v; });
+    document.querySelectorAll('[data-aria]').forEach(e => { const v = fill(e.dataset.aria); if (v != null) e.setAttribute('aria-label', v); });
+    document.querySelectorAll('[data-href]').forEach(e => {
+      const v = one(e.dataset.href); if (v == null) return;
+      e.href = safeUrl(v);
+      if (/^https?:/i.test(v)) { e.target = '_blank'; e.rel = 'noopener'; }
+    });
+    document.querySelectorAll('[data-mail]').forEach(e => {
+      const v = one(e.dataset.mail); if (!v) return;
+      e.textContent = v; e.href = 'mailto:' + v.replace(/^\[|\]$/g, '');
+    });
+    // Big hero titles: one word per line
+    document.querySelectorAll('[data-lines]').forEach(e => {
+      const v = one(e.dataset.lines); if (!v) return;
+      e.replaceChildren(); v.split(/\s+/).forEach((w, i) => { if (i) e.append(document.createElement('br')); e.append(w); });
+    });
+
+    // Feature lists:  feature = Bold title | rest of sentence
+    document.querySelectorAll('[data-features]').forEach(ul => {
+      const items = all(ul.dataset.features); if (!items.length) return;
+      ul.replaceChildren(...items.map(v => {
+        const [title, text] = parts(v, 2);
+        const span = el('span'); span.append(el('strong', null, title));
+        if (text) span.append(' — ' + text);
+        const li = el('li'); li.append(span); return li;
+      }));
+    });
+
+    // News cards:  card = tank|scifi|studio | type | headline | summary | date | link
+    const cards = all('news.card');
+    if (cards.length) {
+      const IMG = { tank: 'images/tank-3.jpg', scifi: 'images/scifi-3.jpg', studio: 'images/team.jpg' };
+      document.getElementById('news-cards').replaceChildren(...cards.map(v => {
+        let [game, type, headline, summary, date, link] = parts(v, 6);
+        game = (game.toLowerCase() in IMG) ? game.toLowerCase() : 'studio';
+        const owner = game === 'studio' ? 'Studio' : (one(game + '.name') || '');
+        const a = el('a', 'card ' + game); a.href = safeUrl(link || '#');
+        const thumb = el('div', 'thumb', game === 'studio' ? 'TEAM PHOTO' : 'SCREENSHOT');
+        const img = el('img'); img.src = IMG[game]; img.alt = ''; img.onerror = () => img.remove(); thumb.append(img);
+        const body = el('div', 'card-body');
+        body.append(el('span', 'card-tag', [owner, type].filter(Boolean).join(' · ')), el('h3', null, headline));
+        if (summary) body.append(el('p', null, summary));
+        if (date) body.append(el('time', null, date));
+        a.append(thumb, body); return a;
+      }));
+    }
+
+    // Studio paragraphs
+    const paras = all('studio.paragraph');
+    if (paras.length) document.getElementById('studio-paras').replaceChildren(...paras.map(p => el('p', null, p)));
+
+    // Careers:  role = title | discipline | game/team | location | type | link
+    const roles = all('careers.role');
+    if (roles.length) {
+      document.getElementById('roles').replaceChildren(...roles.map(v => {
+        const [title, discipline, team, location, type, link] = parts(v, 6);
+        const a = el('a'); a.href = safeUrl(link || '#');
+        const t = el('span', 'role-title', title); t.append(el('small', null, [discipline, team].filter(Boolean).join(' · ')));
+        a.append(t, el('span', 'role-meta', location), el('span', 'role-meta', type), el('span', 'arrow', '→'));
+        const li = el('li'); li.append(a); return li;
+      }));
+    }
+
+    // Browser tab title and search description
+    const company = one('company.name'), g1 = one('tank.name'), g2 = one('scifi.name');
+    if (company && g1 && g2) document.title = `${company} — ${g1} & ${g2}`;
+    const desc = one('company.description');
+    if (desc) document.querySelector('meta[name="description"]').content = desc;
+  }
+
+  function showFileWarning() {
+    const box = el('div', 'file-warning');
+    box.setAttribute('role', 'status');
+    const msg = el('div');
+    msg.append(el('b', null, 'Text from content.txt isn\'t loading. '),
+      'Browsers block this when the page is opened by double-clicking the file. Open it with Live Server in VS Code instead (see README). The page is showing its built-in placeholder text.');
+    const close = el('button', null, '✕'); close.type = 'button'; close.setAttribute('aria-label', 'Dismiss');
+    close.onclick = () => box.remove();
+    box.append(msg, close); document.body.append(box);
+  }
+
+  fetch(CONTENT_FILE, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(txt => { CONTENT = parseContent(txt); applyContent(); })
+    .catch(err => { console.warn('Could not load ' + CONTENT_FILE + ':', err); if (location.protocol === 'file:') showFileWarning(); })
+    .finally(startReveal);
+
+  // ----- Trailer popup (YouTube IDs come from content.txt: trailer_youtube) -----
+  const FALLBACK_TITLES = { tank: 'Steel Meridian', scifi: 'Nova Expanse' };
+  const trailer = document.getElementById('trailer');
+  const frame = trailer.querySelector('iframe');
+  const slate = trailer.querySelector('.slate');
+  document.querySelectorAll('[data-trailer]').forEach(btn => btn.addEventListener('click', () => {
+    const game = btn.dataset.trailer;
+    const id = one(game + '.trailer_youtube');
+    if (!notSet(id)) {
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      frame.hidden = false; slate.hidden = true;
+    } else {
+      slate.querySelector('b').textContent = one(game + '.name') || FALLBACK_TITLES[game] || '';
+      frame.hidden = true; slate.hidden = false;
+    }
+    trailer.showModal();
+  }));
+  trailer.addEventListener('close', () => { frame.src = ''; });   // stops the video
+
+  // ----- Screenshot lightbox (only for shots that have a real image) -----
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = lightbox.querySelector('img');
+  const lbCap = lightbox.querySelector('.dialog-caption');
+  document.querySelectorAll('.shot').forEach(shot => {
+    const img = shot.querySelector('img');
+    if (!img) { shot.disabled = true; return; }
+    const mark = () => { if (shot.contains(img)) shot.classList.add('has-img'); else shot.disabled = true; };
+    img.complete ? mark() : (img.addEventListener('load', mark), img.addEventListener('error', () => { shot.disabled = true; }));
+    shot.addEventListener('click', () => {
+      if (!shot.contains(img)) return;
+      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt.toUpperCase();
+      lightbox.showModal();
+    });
+  });
+
+  // ----- Shared dialog closing: close button or click on the dark backdrop -----
+  document.querySelectorAll('dialog').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  });
+
+  // ----- Mobile menu -----
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // ----- Newsletter (placeholder until connected to a provider) -----
+  document.getElementById('newsletter').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.querySelector('button').textContent = 'Subscribed ✓';
+  });
+
+  // ----- Fade sections in as they scroll into view (runs after the text has loaded) -----
+  function startReveal() {
+    const items = document.querySelectorAll('.reveal, .card');
+    if (!('IntersectionObserver' in window)) { items.forEach(e => e.classList.add('in')); return; }
+    items.forEach(e => e.classList.add('reveal'));
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12 });
+    items.forEach(e => io.observe(e));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
