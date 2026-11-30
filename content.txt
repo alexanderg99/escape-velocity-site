@@ -35,8 +35,8 @@ genre = 5v5 Realistic Armored Warfare
 status = Technical Prototype
 
 # Small text in the top corners of the big split screen
-hero_corner_left = Theatre 01 · Ground war
-hero_corner_right =  
+hero_corner_left = 1
+hero_corner_right =  2
 
 # One or two sentences under the title on the big split screen
 hero_pitch = Experience modern tank warfare gameplay, built by the father of World of Tanks, Slava Makarov.
@@ -70,8 +70,8 @@ name = Hyperborea
 genre = Fantasy open-world
 status = Vertical Slice
 
-hero_corner_left =  
-hero_corner_right = Theatre 02 · Open world
+hero_corner_left =  3
+hero_corner_right = 4
 
 hero_pitch = Explore the History of the Future and the Past
 
@@ -115,12 +115,12 @@ card = studio | Recruiting | [Open role] — enlist | [We're growing the team. S
 heading = Two fronts. One arsenal of craft.
 
 # One line per paragraph
-paragraph = [Who you are: Escape Velocity Game Tech Ltd is an independent studio based in [city], founded in [year] by [founders / background].]
-paragraph = [What connects the two games: one is grounded and real, the other is far-future, but both take machines, weapons and combat seriously. Say how you work and what you care about.]
+paragraph = Escape Velocity Game Tech Ltd is an independent studio based in Dubai, founded in 2023 by Evangelos Georgiou, former Head of Publishing of Wargaming Ltd, and Vyecheslav Makarov, the father of the hit game World of Tanks.
+paragraph = None
 
-founded = [Year]
-team_size = [N]
-location = [City]
+founded = 2023
+team_size = 50
+location = Dubai | Cyprus 
 
 
 # ---------------------------------------------------------------------
