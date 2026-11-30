@@ -5,15 +5,23 @@
 #  HOW TO EDIT
 #  - Each line is   key = value
 #    Change only the part AFTER the "=" sign. Keep the key on the left as it is.
-#  - Lines starting with # are notes for you. The website ignores them.
+#  - Lines starting with # are notes. The website ignores them.
+#    To hide a line without deleting it, put a # in front of it.
 #  - [Headings in square brackets] group the text by section. Don't rename them.
 #  - Keep each value on ONE line, however long it is.
-#  - Lines that can repeat (feature, paragraph, card, role) make lists:
-#    add a line to add an item, delete a line to remove one.
-#    In those lines, separate the parts with a vertical bar  |
-#  - Links: write the full address, e.g.  https://store.steampowered.com/app/123
-#    Use  #  if there's no link yet.
-#  - Delete a line completely to fall back to the placeholder text in index.html.
+#  - Some lines can repeat (feature, paragraph, founder, card, role):
+#    add a line to add an item, delete one to remove it.
+#    Separate the parts of those lines with a vertical bar  |
+#
+#  LINKS & EMAILS
+#  - Write full addresses, e.g.  https://store.steampowered.com/app/123
+#  - Leave a link EMPTY (or write TBA) and its button is hidden automatically.
+#    So the site never shows buttons that go nowhere.
+#
+#  SECTIONS THAT HIDE THEMSELVES UNTIL THEY HAVE CONTENT
+#  - News:     appears once there is at least one  card =  line.
+#  - Careers:  appears once there is a  role =  line or a careers email.
+#  - Contact:  each card appears once its email is filled in.
 #
 #  After saving, refresh the browser. (With Live Server this happens automatically.)
 # =====================================================================
@@ -22,143 +30,145 @@
 [company]
 name = Escape Velocity
 legal_name = Escape Velocity Game Tech Ltd
-# Short summary that shows up in Google search results
-description = Escape Velocity Game Tech Ltd is the studio behind Steel Curtain, a realistic armoured warfare game, and Hyperborea, a fantasy open-world RPG.
 
 
 # ---------------------------------------------------------------------
-#  GAME 1: the tank game (amber, left side)
+#  GAME 1: Steel Curtain (amber, left side)
 # ---------------------------------------------------------------------
-[tank]
+[game1]
 name = Steel Curtain
-genre = 5v5 Realistic Armored Warfare
-status = Technical Prototype
+genre = 5v5 realistic armoured warfare
+status = Technical prototype
 
-# Small text in the top corners of the big split screen
-hero_corner_left = 1
-hero_corner_right =  2
-
-# One or two sentences under the title on the big split screen
-hero_pitch = Experience modern tank warfare gameplay, built by the father of World of Tanks, Slava Makarov.
+# One sentence under the title on the big split screen
+# TODO: confirm the spelling Makarov prefers in public (Slava / Vyacheslav) and that he's happy with "creator of World of Tanks".
+hero_pitch = Modern 5v5 tank warfare from Slava Makarov, creator of World of Tanks.
 
 # Longer description in the game's own section further down the page
-pitch = Command your forces and capture the enemy base to lead your forces to victory!
+pitch = Command your tank in tight 5v5 battles. Outmanoeuvre the enemy team, hold the line and capture their base.
 
-# Feature list:   feature = Bold title | the rest of the sentence
-feature = [Feature 1] | Realistic, historically accurate tanks
-feature = [Feature 2] | [e.g. full crew roles: commander, gunner, driver, loader.]
-feature = [Feature 3] | [e.g. large maps with terrain, weather and line of sight.]
-feature = [Feature 4] | [e.g. historically accurate vehicles from [era].]
+# Feature list. Either just a sentence:
+#   feature = Tight 5v5 team battles
+# or a bold title plus a sentence:
+#   feature = 5v5 battles | Small teams where every tank matters
+# TODO: "modern tank warfare" (hero) and "historically accurate tanks" read as two different eras. Which is it?
+feature = Tight 5v5 team battles where every tank counts
+feature = Realistic, historically accurate tanks
+feature = Built in Unreal Engine 5
+feature = Coming to PlayStation 5 and PC
 
-release = [TBA]
-platforms = [PS5, PC]
-players = [Online]
-engine = [Unreal Engine 5]
+release = TBA
+platforms = PS5, PC
+players = 5v5 online
+engine = Unreal Engine 5
 
-steam_url = TBA
-discord_url = TBA
-# YouTube video ID: the part after "v=" in the link. Leave empty to show "Trailer coming soon".
+# Buttons appear only when these are filled in
+steam_url =
+discord_url =
+# YouTube video ID: the part after "v=" in the link.
 # Example: for https://www.youtube.com/watch?v=abc123XYZ  write  trailer_youtube = abc123XYZ
 trailer_youtube =
 
 
 # ---------------------------------------------------------------------
-#  GAME 2: the sci-fi game (cyan, right side)
+#  GAME 2: Hyperborea (cyan, right side)
 # ---------------------------------------------------------------------
-[scifi]
+[game2]
 name = Hyperborea
-genre = Fantasy open-world
-status = Vertical Slice
+genre = Fantasy open-world RPG
+status = Vertical slice
 
-hero_corner_left =  3
-hero_corner_right = 4
+hero_pitch = Explore a lost world where the history of the past and the future collide.
 
-hero_pitch = Explore the History of the Future and the Past
+pitch = The magical land of Hyperborea awaits. Uncover the stories of eras long ended and wield the powers of civilisations past.
 
-pitch = The Magical Land of Hyperborea awaits you!
+feature = Discover the stories of eras long ended
+feature = Unleash the powers of civilisations past
+# TODO: add two more features (e.g. the world, combat, progression)
 
-feature = [Feature 1] | Discover the stories of eras long ended
-feature = [Feature 2] | Unleash the powers of civilisations past
-feature = [Feature 3] | 
-feature = [Feature 4] | 
+release = TBA
+platforms = PS5, PC
+players = Single-player
+engine = Unreal Engine 5
 
-release = [TBA]
-platforms = [PS5 / PC]
-players = [Solo]
-engine = [Unreal Engine 5]
-
-steam_url = TBC
-discord_url = TBC
-trailer_youtube = TBC
+steam_url =
+discord_url =
+trailer_youtube =
 
 
 # ---------------------------------------------------------------------
-#  NEWS CARDS
+#  NEWS (the section is hidden while there are no card lines)
 # ---------------------------------------------------------------------
 [news]
 heading = Latest news
-view_all_url = #
+view_all_url =
 
 # card = which game | type of post | headline | one-line summary | date | link
-#   "which game" must be:  tank,  scifi  or  studio
+#   "which game" must be:  game1,  game2  or  studio
 #   That sets the colour and the picture:
-#   tank → images/tank-3.jpg,  scifi → images/scifi-3.jpg,  studio → images/team.jpg
-card = tank | Dev diary | [Dev diary headline] | [One-line summary of the post.] | [YYYY.MM.DD] | #
-card = scifi | World reveal | [World reveal headline] | [One-line summary of the post.] | [YYYY.MM.DD] | #
-card = studio | Recruiting | [Open role] — enlist | [We're growing the team. See open roles below.] | [YYYY.MM.DD] | #careers
+#   game1 → images/tank-3.jpg,  game2 → images/scifi-3.jpg,  studio → images/team.jpg
+# Example (remove the # to use it):
+# card = game1 | Dev diary | Building a tank in Unreal Engine 5 | How we model armour and ballistics. | 2026.12.01 | https://...
 
 
 # ---------------------------------------------------------------------
 #  STUDIO (about us)
 # ---------------------------------------------------------------------
 [studio]
-heading = Two fronts. One arsenal of craft.
+heading = From the team behind World of Tanks.
 
 # One line per paragraph
-paragraph = Escape Velocity Game Tech Ltd is an independent studio based in Dubai, founded in 2023 by Evangelos Georgiou, former Head of Publishing of Wargaming Ltd, and Vyecheslav Makarov, the father of the hit game World of Tanks.
-paragraph = None
+paragraph = Escape Velocity Game Tech Ltd is an independent studio founded in 2023, with teams in Dubai and Cyprus. We're building two very different games, a competitive tank shooter and a fantasy open-world RPG, with the same care for craft and feel.
 
 founded = 2023
 team_size = 50
-location = Dubai | Cyprus 
+team_label = People
+location = Dubai & Cyprus
+location_label = Studios
+
+# Leadership:   founder = Name | Role | one-line background
+# TODO: confirm names, titles and spelling
+founder = Evangelos Georgiou | Co-founder | Former Head of Publishing at Wargaming.
+founder = Slava Makarov | Co-founder | Creator of World of Tanks.
 
 
 # ---------------------------------------------------------------------
-#  CAREERS
+#  CAREERS (hidden until there is a role or a careers email)
 # ---------------------------------------------------------------------
 [careers]
 heading = Careers
-intro = [Why join: a small team, real ownership, two very different games to build. One or two sentences.]
+intro = We're a team of 50 across Dubai and Cyprus building two very different games. We're always keen to hear from great people.
 
 # role = job title | discipline | which game or team | location | full-time / contract | link to the job post
-role = [Role title] | [Engineering] | Steel Meridian | [Location / Remote] | Full-time | #
-role = [Role title] | [Art] | Nova Expanse | [Location / Remote] | Full-time | #
-role = [Role title] | [Design] | Studio | [Location / Remote] | Contract | #
+# Example (remove the # to use it):
+# role = Senior Gameplay Programmer | Engineering | Steel Curtain | Dubai or Cyprus | Full-time | https://...
 
-# Shown under the list: "Don't see your role? Send your portfolio to ..."
-email = [careers@yourdomain.com]
+# Shown as "Don't see your role? Send your CV to ..."
+email =
 
 
 # ---------------------------------------------------------------------
-#  PRESS & CONTACT
+#  CONTACT (each card appears once its email is filled in)
 # ---------------------------------------------------------------------
 [contact]
-heading = Press & contact
-press_email = [press@yourdomain.com]
-business_email = [business@yourdomain.com]
-support_email = [support@yourdomain.com]
-press_kit_text = Logos, key art, screenshots, fact sheets and trailers for both games.
-press_kit_url = #
+heading = Contact
+press_email =
+business_email =
+support_email =
+press_kit_text = Logos, key art, screenshots and fact sheets for both games.
+# The press kit download appears once this link is filled in
+press_kit_url =
 
 
 # ---------------------------------------------------------------------
-#  FOOTER: newsletter and social links
+#  FOOTER: "Follow development" buttons and social icons
+#  Each one appears only when its link is filled in.
 # ---------------------------------------------------------------------
 [footer]
-newsletter_heading = Get mission updates for both games
-newsletter_text = Newsletter and Discord. Launches and playtests only.
-discord_url = #
-steam_url = #
-youtube_url = #
-x_url = #
-privacy_url = #
+follow_heading = Follow development
+follow_text = Trailers, playtests and launch news for both games.
+discord_url =
+youtube_url =
+x_url =
+steam_url =
+privacy_url =

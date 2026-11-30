@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found — Escape Velocity Game Tech</title>
+<!-- GitHub Pages shows this page automatically for any address that doesn't exist. -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0A0C0E; color: #E6E8E3; font-family: system-ui, -apple-system, Segoe UI, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .2em; color: #FFB020; }
+  h1 { margin: 16px 0 12px; font-size: clamp(32px, 6vw, 56px); letter-spacing: .04em; text-transform: uppercase; }
+  p { margin: 0 0 32px; color: #8A9098; font-size: 17px; }
+  a { display: inline-block; padding: 14px 24px; background: #E6E8E3; color: #0A0C0E; font-weight: 600; text-decoration: none; }
+  a:hover { opacity: .85; }
+</style>
+</head>
+<body>
+<main>
+  <div class="code">ERROR 404</div>
+  <h1>Off the map</h1>
+  <p>This page doesn't exist, or it has moved.</p>
+  <a href="/" id="home">Back to the homepage</a>
+</main>
+<script>
+  // On the free github.io address the site lives in a sub-folder (/escape-velocity-site/); on your own domain it's "/".
+  if (location.hostname.endsWith('github.io')) {
+    const first = location.pathname.split('/').filter(Boolean)[0];
+    if (first) document.getElementById('home').href = '/' + first + '/';
+  }
+</script>
+</body>
+</html>

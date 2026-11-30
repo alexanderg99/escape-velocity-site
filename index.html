@@ -3,13 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escape Velocity Game Tech — Steel Meridian &amp; Nova Expanse</title>
-<meta name="description" content="Escape Velocity Game Tech Ltd — the studio behind Steel Meridian, a realistic armoured warfare game, and Nova Expanse, a sci-fi open world.">
+<!--
+  SEARCH & LINK PREVIEWS: Google, WhatsApp, Discord, LinkedIn etc. read these tags directly
+  and do NOT run JavaScript, so they're written here rather than in content.txt.
+  AT LAUNCH: replace "images/share.jpg" in og:image / twitter:image with the full address,
+  e.g. https://www.yourdomain.com/images/share.jpg, and add <meta property="og:url" content="https://www.yourdomain.com/">
+-->
+<title>Escape Velocity Game Tech — Steel Curtain &amp; Hyperborea</title>
+<meta name="description" content="Escape Velocity Game Tech is the studio behind Steel Curtain, a 5v5 realistic tank game, and Hyperborea, a fantasy open-world RPG. Founded in 2023 by the team behind World of Tanks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Escape Velocity Game Tech">
+<meta property="og:title" content="Escape Velocity Game Tech — Steel Curtain & Hyperborea">
+<meta property="og:description" content="From the team behind World of Tanks: a 5v5 realistic tank game and a fantasy open-world RPG.">
+<meta property="og:image" content="images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="images/share.jpg">
+<meta name="theme-color" content="#0A0C0E">
 <link rel="icon" href="images/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Escape Velocity Game Tech",
+  "legalName": "Escape Velocity Game Tech Ltd",
+  "foundingDate": "2023",
+  "logo": "images/logo-white.png",
+  "founder": [{ "@type": "Person", "name": "Evangelos Georgiou" }, { "@type": "Person", "name": "Slava Makarov" }]
+}
+</script>
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Fonts are stored in /fonts (no requests to Google's servers). Licensed under the SIL Open Font License. */
+  @font-face { font-family: 'Chakra Petch'; font-weight: 500; font-display: swap; src: url(fonts/chakra-petch-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: swap; src: url(fonts/chakra-petch-700.woff2) format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(fonts/inter-variable.woff2) format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500.woff2) format('woff2'); }
+
   :root {
     --bg: #0A0C0E; --panel: #12161A; --panel-line: #262C33; --text: #E6E8E3; --muted: #8A9098; --body: #B4B9B3; --line: #1F242A;
     --tank: #FFB020; --tank-ink: #14110A; --tank-bg: #1A1810; --tank-soft: #C9B98A;
@@ -23,10 +55,9 @@
   a { color: inherit; text-decoration: none; }
   img { display: block; }
   :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .label { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--muted); }
+  .is-hidden { display: none !important; }
+  .label { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
   .section-title { margin: 14px 0 0; font-family: var(--display); font-size: clamp(34px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; }
-  .wrap { padding-left: var(--pad); padding-right: var(--pad); }
   .tank-c { color: var(--tank); } .scifi-c { color: var(--scifi); }
   .up { text-transform: uppercase; }
 
@@ -44,7 +75,7 @@
 
   /* ---------- Buttons ---------- */
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font: 600 15px Inter, sans-serif; color: inherit; background: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; font: 600 15px Inter, sans-serif; color: inherit; background: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, border-color .2s; }
   .btn:hover { transform: translateY(-2px); }
   .btn.tank-solid { background: var(--tank); color: var(--tank-ink); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
   .btn.tank-line { border-color: var(--tank); }
@@ -55,8 +86,8 @@
   .btn.light { background: var(--text); color: var(--bg); }
 
   /* ---------- Split hero ---------- */
-  .hero { display: flex; min-height: 720px; height: calc(100vh - var(--nav-h)); position: relative; }
-  .half { flex: 1; position: relative; overflow: hidden; padding: 56px var(--pad); display: flex; flex-direction: column; justify-content: space-between; transition: flex .5s ease; }
+  .hero { display: flex; min-height: 680px; height: calc(100vh - var(--nav-h)); position: relative; }
+  .half { flex: 1; position: relative; overflow: hidden; padding: 56px var(--pad) 72px; display: flex; flex-direction: column; justify-content: flex-end; transition: flex .5s ease; }
   .hero:hover .half { flex: .85; }
   .hero .half:hover { flex: 1.15; }
   .half.tank { background: var(--tank-bg); }
@@ -64,10 +95,8 @@
   .half .art, .half .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
   .half .photo { object-fit: cover; transition: transform 6s ease; }
   .half:hover .photo { transform: scale(1.04); }
-  .half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.4) 100%); }
-  .half > .top, .half > .copy { position: relative; z-index: 1; }
-  .top { display: flex; justify-content: space-between; width: 100%; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .tank .top { color: var(--tank-soft); } .scifi .top { color: var(--scifi-soft); }
+  .half::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 50%, rgba(0,0,0,.2) 100%); }
+  .half > .copy { position: relative; z-index: 1; }
   .copy { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
   .scifi .copy { align-items: flex-end; }
   .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
@@ -75,98 +104,100 @@
   .copy p { margin: 0; font-size: 17px; line-height: 1.55; color: #D6D3C8; }
   .copy .ctas { margin-top: 6px; }
   .scifi .ctas { justify-content: flex-end; }
+  .learn-more { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; border-bottom: 1px solid currentColor; padding-bottom: 4px; align-self: flex-start; margin-top: 6px; }
+  .scifi .learn-more { align-self: flex-end; }
+  .learn-more:hover { opacity: .75; }
   .divider { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(230,232,227,.5); z-index: 2; pointer-events: none; transition: opacity .3s; }
   .reticle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; transition: opacity .3s; }
   .hero:hover .divider, .hero:hover .reticle { opacity: 0; }
-  .scroll-cue { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .scroll-cue::after { content: ""; width: 1px; height: 28px; background: linear-gradient(var(--muted), transparent); animation: cue 2s ease-in-out infinite; }
+  .scroll-cue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-cue::after { content: ""; width: 1px; height: 24px; background: linear-gradient(var(--muted), transparent); animation: cue 2s ease-in-out infinite; }
   @keyframes cue { 0%,100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
 
   /* ---------- Game sections ---------- */
-  .game { padding: 112px var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; border-bottom: 1px solid var(--line); position: relative; }
+  .game { padding: 112px var(--pad); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; border-bottom: 1px solid var(--line); }
   .game.tank { background: linear-gradient(180deg, var(--tank-bg) 0%, var(--bg) 70%); }
   .game.scifi { background: linear-gradient(180deg, var(--scifi-bg) 0%, var(--bg) 70%); }
   .game.flip .game-text { order: 2; }
   .game-text { display: flex; flex-direction: column; gap: 22px; }
   .game-text h2 { margin: 0; font-family: var(--display); font-size: clamp(44px, 4.6vw, 68px); line-height: .95; font-weight: 700; text-transform: uppercase; }
   .game-text .pitch { margin: 0; font-size: 18px; line-height: 1.6; color: #D6D3C8; }
-  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .features li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--body); }
   .features li::before { font-size: 12px; line-height: 24px; }
   .tank .features li::before { content: "▲"; color: var(--tank); }
   .scifi .features li::before { content: "◆"; color: var(--scifi); }
   .features strong { color: var(--text); font-weight: 600; }
-  .facts { margin: 4px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--panel-line); }
+  .facts { margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border-top: 1px solid var(--panel-line); }
   .facts div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--panel-line); }
   .facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; }
   .facts dd { margin: 0; font-size: 15px; }
   .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .gallery .shot:first-child { grid-column: 1 / -1; }
-  .shot { all: unset; box-sizing: border-box; aspect-ratio: 16 / 9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; border: 1px solid var(--panel-line); }
+  .gallery .shot:first-child, .gallery .shot:last-child:nth-child(2) { grid-column: 1 / -1; }
+  .shot { all: unset; box-sizing: border-box; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border: 1px solid var(--panel-line); cursor: zoom-in; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-  .shot.has-img { cursor: zoom-in; }
-  .shot.has-img:hover img { transform: scale(1.04); }
-  .tank .shot { background: #22200F; color: var(--tank-soft); }
-  .scifi .shot { background: #0D2233; color: var(--scifi-soft); }
-  .game-index { position: absolute; top: 40px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--muted); }
-  .tank .game-index { left: var(--pad); } .scifi .game-index { right: var(--pad); }
+  .shot:hover img { transform: scale(1.04); }
+  .shot:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-  /* ---------- News ---------- */
-  .news { padding: 96px var(--pad); border-bottom: 1px solid var(--line); }
+  /* ---------- Generic section ---------- */
+  .section { padding: 112px var(--pad); border-bottom: 1px solid var(--line); }
   .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
   .more-link { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
   .more-link:hover { opacity: .7; }
+
+  /* ---------- News ---------- */
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .card { background: var(--panel); border: 1px solid var(--panel-line); transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
   .card:hover { border-color: #4A525C; transform: translateY(-3px); }
-  .thumb { aspect-ratio: 16 / 9; position: relative; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; }
+  .thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card--tank .thumb { background: linear-gradient(135deg, #2B2717, #14110A); } .card--tank .card-tag { color: var(--tank); }
+  .card--scifi .thumb { background: linear-gradient(135deg, #0F2A40, #04121A); } .card--scifi .card-tag { color: var(--scifi); }
+  .card--studio .thumb { background: linear-gradient(135deg, #262C33, #12161A); } .card--studio .card-tag { color: var(--body); }
   .card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
   .card-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .card.tank .thumb { background: #22200F; color: var(--tank-soft); } .card.tank .card-tag { color: var(--tank); }
-  .card.scifi .thumb { background: #0D2233; color: var(--scifi-soft); } .card.scifi .card-tag { color: var(--scifi); }
-  .card.studio .thumb { background: #1C2127; color: var(--body); } .card.studio .card-tag { color: var(--body); }
   .card h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 700; }
   .card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
   .card time { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
 
   /* ---------- Studio ---------- */
-  .studio { padding: 112px var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; border-bottom: 1px solid var(--line); }
+  .studio-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: start; }
   .studio-text { display: flex; flex-direction: column; gap: 20px; }
   .studio-text p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--body); }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
   .stat { border-top: 1px solid var(--panel-line); padding-top: 16px; }
-  .stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; }
-  .stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
-  .team-photo { aspect-ratio: 4 / 3; position: relative; background: #1C2127; color: var(--body); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; border: 1px solid var(--panel-line); }
+  .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.15; }
+  .stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .founders { display: flex; flex-direction: column; gap: 16px; }
+  .founder { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; padding: 22px; background: var(--panel); border: 1px solid var(--panel-line); }
+  .initials { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid #4A525C; border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+  .founder h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 700; }
+  .founder .role { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; display: block; margin-top: 2px; }
+  .founder p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--body); }
+  .team-photo { margin-top: 56px; aspect-ratio: 21 / 9; position: relative; overflow: hidden; border: 1px solid var(--panel-line); }
   .team-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .team-photo::before, .team-photo::after { content: ""; position: absolute; width: 22px; height: 22px; border: solid rgba(230,232,227,.6); z-index: 1; }
-  .team-photo::before { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
-  .team-photo::after { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
 
   /* ---------- Careers ---------- */
-  .careers { padding: 112px var(--pad); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; border-bottom: 1px solid var(--line); }
+  .careers-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; }
   .careers-intro p { margin: 20px 0 0; font-size: 17px; line-height: 1.7; color: var(--body); }
-  .roles { list-style: none; margin: 0; padding: 0; }
+  .roles { list-style: none; margin: 0 0 24px; padding: 0; }
   .roles a { display: grid; grid-template-columns: minmax(0, 1fr) 190px 100px 24px; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--panel-line); transition: padding .2s, background .2s; }
   .roles li:last-child a { border-bottom: 1px solid var(--panel-line); }
   .roles a:hover { padding-left: 12px; background: linear-gradient(90deg, rgba(255,255,255,.03), transparent); }
   .role-title { font-family: var(--display); font-size: 21px; font-weight: 700; }
-  .role-title small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin-top: 4px; }
+  .role-title small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin-top: 4px; text-transform: uppercase; }
   .role-meta { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
-  .role-title small { text-transform: uppercase; }
   .arrow { font-size: 18px; color: var(--muted); transition: transform .2s, color .2s; }
   .roles a:hover .arrow { transform: translateX(4px); color: var(--text); }
-  .careers-note { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
+  .careers-note { margin: 0; font-size: 16px; color: var(--body); }
   .careers-note a { color: var(--text); border-bottom: 1px solid currentColor; }
 
-  /* ---------- Press & contact ---------- */
-  .press { padding: 112px var(--pad); border-bottom: 1px solid var(--line); }
-  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .contact { background: var(--panel); border: 1px solid var(--panel-line); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
   .contact h3 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; }
   .contact p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); flex: 1; }
-  .contact a.mail { font-family: var(--mono); font-size: 14px; color: var(--text); border-bottom: 1px solid #343B44; align-self: flex-start; padding-bottom: 3px; }
+  .contact a.mail { font-family: var(--mono); font-size: 14px; color: var(--text); border-bottom: 1px solid #343B44; align-self: flex-start; padding-bottom: 3px; word-break: break-all; }
   .contact a.mail:hover { border-color: var(--text); }
   .press-kit { margin-top: 20px; padding: 28px; border: 1px dashed #343B44; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .press-kit strong { font-family: var(--display); font-size: 22px; display: block; margin-bottom: 4px; }
@@ -174,15 +205,11 @@
 
   /* ---------- Footer ---------- */
   footer { padding: 72px var(--pad) 40px; }
-  .footer-top { display: grid; grid-template-columns: auto 1fr; gap: 72px; align-items: start; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
-  .footer-logo img { width: 220px; height: auto; }
-  .footer-logo .logo-text { font-size: 20px; }
-  .newsletter strong { font-family: var(--display); font-size: 26px; display: block; margin-bottom: 6px; }
-  .newsletter > span { color: var(--muted); font-size: 15px; }
-  .newsletter form { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-  .newsletter input { width: 320px; max-width: 100%; height: 50px; padding: 0 16px; border: 1px solid #343B44; background: var(--panel); color: var(--text); font-size: 15px; }
-  .newsletter input:focus { border-color: var(--text); outline: none; }
-  .newsletter .btn { height: 50px; padding: 0 24px; }
+  .footer-top { display: grid; grid-template-columns: auto 1fr; gap: 72px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .footer-logo img { width: 200px; height: auto; }
+  .follow strong { font-family: var(--display); font-size: 26px; display: block; margin-bottom: 6px; }
+  .follow > span { color: var(--muted); font-size: 15px; }
+  .follow .ctas { margin-top: 20px; }
   .footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
   .footer-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); flex-wrap: wrap; }
   .footer-links a:hover { color: var(--text); }
@@ -190,7 +217,7 @@
   .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #343B44; color: var(--muted); transition: color .2s, border-color .2s; }
   .socials a:hover { color: var(--text); border-color: var(--text); }
   .socials svg { width: 18px; height: 18px; }
-  .copyright { font-family: var(--mono); font-size: 11px; color: #6E747B; }
+  .copyright { font-family: var(--mono); font-size: 11px; color: #6E747B; margin: 20px 0 0; }
 
   /* ---------- Dialogs (trailer + lightbox) ---------- */
   dialog { padding: 0; border: 0; background: transparent; color: var(--text); width: min(1200px, 92vw); max-height: 92vh; overflow: visible; }
@@ -201,11 +228,8 @@
   .dialog-close:hover { border-color: var(--text); }
   .video { aspect-ratio: 16 / 9; background: #000; position: relative; border: 1px solid var(--panel-line); }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .slate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
-  .slate b { font-family: var(--display); font-size: clamp(28px, 4vw, 48px); text-transform: uppercase; }
-  .slate span { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; color: var(--muted); }
   #lightbox img { width: 100%; max-height: 86vh; object-fit: contain; background: #000; }
-  .dialog-caption { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+  .dialog-caption { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
 
   /* ---------- Warning shown only when content.txt can't be read ---------- */
   .file-warning { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; padding: 16px 20px; background: #3A1F10; border: 1px solid var(--tank); color: var(--text); font-size: 14px; line-height: 1.5; display: flex; gap: 16px; align-items: flex-start; }
@@ -219,8 +243,7 @@
   /* ---------- Tablet / phone ---------- */
   @media (max-width: 1100px) {
     .nav-left, .nav-right { gap: 20px; font-size: 12px; }
-    .game, .studio, .careers { gap: 48px; }
-    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .game, .studio-grid, .careers-grid { gap: 48px; }
   }
   @media (max-width: 900px) {
     :root { --pad: 20px; --nav-h: 64px; }
@@ -235,18 +258,19 @@
     .mobile-menu.open { display: flex; }
     .mobile-menu a { padding: 16px 0; border-bottom: 1px solid var(--line); }
     .hero { flex-direction: column; height: auto; }
-    .half { min-height: 540px; padding: 32px var(--pad); }
+    .half { min-height: 520px; padding: 32px var(--pad) 40px; }
     .hero:hover .half, .hero .half:hover { flex: 1; }
     .divider, .reticle, .scroll-cue { display: none; }
-    .game, .studio, .careers { grid-template-columns: 1fr; padding-top: 80px; padding-bottom: 72px; }
+    .game, .studio-grid, .careers-grid { grid-template-columns: 1fr; }
+    .game { padding-top: 72px; padding-bottom: 72px; }
     .game.flip .game-text { order: 0; }
-    .game-index { top: 28px; }
-    .news, .press { padding-top: 72px; padding-bottom: 72px; }
-    .cards, .contact-grid { grid-template-columns: 1fr; }
+    .section { padding-top: 72px; padding-bottom: 72px; }
+    .cards { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .team-photo { aspect-ratio: 4 / 3; margin-top: 40px; }
     .roles a { grid-template-columns: 1fr 24px; gap: 12px; }
     .roles .role-meta { display: none; }
     .footer-top { grid-template-columns: 1fr; gap: 40px; }
-    .newsletter input { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -258,49 +282,46 @@
 <body>
 
 <!--
-  TEXT: almost all wording on this page comes from content.txt. Edit that file, not this one.
+  TEXT: the wording on this page comes from content.txt. Edit that file, not this one.
   The text written below is only the fallback, used if content.txt can't be loaded.
-  (Elements marked data-t, data-href, data-mail etc. are filled from content.txt.)
+  Anything left empty in content.txt (links, emails, roles, news) is hidden automatically.
 
-  IMAGES: put these files in the "images" folder next to this HTML file.
-  If a file is missing, the page shows a built-in placeholder instead.
-    images/logo-mark.png    EV circle mark, light on transparent (nav + favicon)
-    images/logo-white.png   full logo lockup, light on transparent (footer)
-    images/tank-hero.jpg    tank game key art, landscape ~1920x1080
-    images/scifi-hero.jpg   sci-fi game key art, landscape ~1920x1080
-    images/tank-1.jpg  tank-2.jpg  tank-3.jpg     tank game screenshots (16:9)
-    images/scifi-1.jpg scifi-2.jpg scifi-3.jpg    sci-fi game screenshots (16:9)
-    images/team.jpg         team / studio photo (4:3 or 16:9)
+  IMAGES (folder "images"). Missing files are simply left out:
+    logo-mark.png / logo-white.png   logos, light on transparent
+    tank-hero.jpg / scifi-hero.jpg   key art for game 1 / game 2 (~2400px wide)
+    tank-1.jpg  tank-2.jpg           extra screenshots for game 1 (16:9)
+    scifi-1.jpg scifi-2.jpg          extra screenshots for game 2 (16:9)
+    tank-3.jpg  scifi-3.jpg  team.jpg   news card pictures; team.jpg also shows in Studio
+    share.jpg                        1200x630 preview image for links shared on social media
 -->
 
 <nav class="nav" aria-label="Main">
   <div class="nav-left">
-    <a href="#tank" class="tank-c">▲ <span data-t="tank.name" class="up">STEEL MERIDIAN</span></a>
-    <a href="#scifi" class="scifi-c">◆ <span data-t="scifi.name" class="up">NOVA EXPANSE</span></a>
+    <a href="#game1" class="tank-c">▲ <span data-t="game1.name" class="up">Steel Curtain</span></a>
+    <a href="#game2" class="scifi-c">◆ <span data-t="game2.name" class="up">Hyperborea</span></a>
   </div>
-  <a href="#top" class="logo" data-aria="{company.name} — home" aria-label="Escape Velocity — home">
+  <a href="#top" class="logo" aria-label="Home">
     <img src="images/logo-mark.png" alt="" onerror="this.remove()">
-    <span class="logo-text up" data-t="company.name">ESCAPE VELOCITY</span>
+    <span class="logo-text up" data-t="company.name">Escape Velocity</span>
   </a>
   <div class="nav-right">
-    <a href="#studio">STUDIO</a><a href="#news">NEWS</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+    <a href="#studio">STUDIO</a><a href="#news" data-nav="news">NEWS</a><a href="#careers" data-nav="careers">CAREERS</a><a href="#contact" data-nav="contact">CONTACT</a>
   </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
   </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="#tank" class="tank-c">▲ <span data-t="tank.name" class="up">STEEL MERIDIAN</span></a>
-  <a href="#scifi" class="scifi-c">◆ <span data-t="scifi.name" class="up">NOVA EXPANSE</span></a>
-  <a href="#studio">STUDIO</a><a href="#news">NEWS</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+  <a href="#game1" class="tank-c">▲ <span data-t="game1.name" class="up">Steel Curtain</span></a>
+  <a href="#game2" class="scifi-c">◆ <span data-t="game2.name" class="up">Hyperborea</span></a>
+  <a href="#studio">STUDIO</a><a href="#news" data-nav="news">NEWS</a><a href="#careers" data-nav="careers">CAREERS</a><a href="#contact" data-nav="contact">CONTACT</a>
 </div>
 
 <main id="top">
 
 <!-- ================= SPLIT HERO ================= -->
 <section class="hero" aria-label="Our games">
-  <!-- ===== Game 1: tank ===== -->
-  <article class="half tank" id="tank-hero">
+  <article class="half tank">
     <svg class="art" aria-hidden="true" viewBox="0 0 720 780" preserveAspectRatio="xMidYMax slice">
       <rect width="720" height="780" fill="#1A1810"/>
       <path d="M0 560 L180 520 L360 545 L540 510 L720 535 L720 780 L0 780 Z" fill="#2B2717"/>
@@ -310,37 +331,35 @@
       </g>
     </svg>
     <img class="photo" src="images/tank-hero.jpg" alt="" onerror="this.remove()">
-    <div class="top"><span data-t="tank.hero_corner_left">Theatre 01 · Ground war</span><span data-t="tank.hero_corner_right">[Grid ref]</span></div>
     <div class="copy">
-      <span class="eyebrow tank-c" data-t="{tank.genre} · {tank.status}">Realistic armoured warfare · [Status]</span>
-      <h1 data-lines="tank.name">Steel<br>Meridian</h1>
-      <p data-t="tank.hero_pitch">[Pitch: real armour, real ballistics — what makes it different.]</p>
+      <span class="eyebrow tank-c" data-t="game1.genre">5v5 realistic armoured warfare</span>
+      <h1 data-lines="game1.name">Steel<br>Curtain</h1>
+      <p data-t="game1.hero_pitch">Modern 5v5 tank warfare from the creator of World of Tanks.</p>
       <div class="ctas">
-        <a href="#" class="btn tank-solid" data-href="tank.steam_url">Wishlist on Steam</a>
-        <button type="button" class="btn tank-line" data-trailer="tank">▶ Trailer</button>
+        <a href="#" class="btn tank-solid" data-href="game1.steam_url">Wishlist on Steam</a>
+        <button type="button" class="btn tank-line" data-trailer="game1">▶ Trailer</button>
       </div>
+      <a href="#game1" class="learn-more tank-c is-hidden">DISCOVER THE GAME ↓</a>
     </div>
   </article>
 
-  <!-- ===== Game 2: sci-fi open world ===== -->
-  <article class="half scifi" id="scifi-hero">
+  <article class="half scifi">
     <svg class="art" aria-hidden="true" viewBox="0 0 720 780" preserveAspectRatio="xMidYMid slice">
       <rect width="720" height="780" fill="#070E18"/>
       <circle cx="300" cy="330" r="150" fill="#0F2A40"/>
       <ellipse cx="300" cy="330" rx="250" ry="44" fill="none" stroke="#3FE0FF" stroke-width="2" opacity=".7"/>
-      <circle cx="560" cy="210" r="34" fill="#16405C"/>
       <path d="M0 610 L120 560 L210 590 L330 520 L470 600 L600 550 L720 590 L720 780 L0 780 Z" fill="#0B1A2A"/>
     </svg>
     <img class="photo" src="images/scifi-hero.jpg" alt="" onerror="this.remove()">
-    <div class="top"><span data-t="scifi.hero_corner_left">[Sector]</span><span data-t="scifi.hero_corner_right">Theatre 02 · Open world</span></div>
     <div class="copy">
-      <span class="eyebrow scifi-c" data-t="{scifi.genre} · {scifi.status}">Sci-fi open world · [Status]</span>
-      <h2 data-lines="scifi.name">Nova<br>Expanse</h2>
-      <p data-t="scifi.hero_pitch">[Pitch: the world, what you pilot, what you fight.]</p>
+      <span class="eyebrow scifi-c" data-t="game2.genre">Fantasy open-world RPG</span>
+      <h2 data-lines="game2.name">Hyperborea</h2>
+      <p data-t="game2.hero_pitch">Explore a lost world where the history of the past and the future collide.</p>
       <div class="ctas">
-        <button type="button" class="btn scifi-line" data-trailer="scifi">▶ Trailer</button>
-        <a href="#" class="btn scifi-solid" data-href="scifi.steam_url">Wishlist on Steam</a>
+        <button type="button" class="btn scifi-line" data-trailer="game2">▶ Trailer</button>
+        <a href="#" class="btn scifi-solid" data-href="game2.steam_url">Wishlist on Steam</a>
       </div>
+      <a href="#game2" class="learn-more scifi-c is-hidden">DISCOVER THE GAME ↓</a>
     </div>
   </article>
 
@@ -348,157 +367,130 @@
   <svg class="reticle" aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#E6E8E3" stroke-width="1.5">
     <circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="4" fill="#E6E8E3"/><path d="M60 4 V30 M60 90 V116 M4 60 H30 M90 60 H116"/>
   </svg>
-  <a href="#tank" class="scroll-cue">SCROLL</a>
+  <a href="#game1" class="scroll-cue">SCROLL</a>
 </section>
 
 <!-- ================= GAME 1 ================= -->
-<section class="game tank" id="tank" aria-labelledby="tank-title">
-  <span class="game-index">01 / 02</span>
+<section class="game tank" id="game1" aria-labelledby="game1-title">
   <div class="game-text reveal">
-    <span class="eyebrow tank-c" data-t="Theatre 01 · {tank.genre}">Theatre 01 · Realistic armoured warfare</span>
-    <h2 id="tank-title" data-t="tank.name">Steel Meridian</h2>
-    <p class="pitch" data-t="tank.pitch">[Two or three sentences that sell the game. Who you play, where the war is, and why every shot matters.]</p>
-    <ul class="features" data-features="tank.feature">
-      <li><span><strong>[Feature 1]</strong> — [e.g. penetration and armour modelled per plate, per angle.]</span></li>
-      <li><span><strong>[Feature 2]</strong> — [e.g. full crew roles: commander, gunner, driver, loader.]</span></li>
-      <li><span><strong>[Feature 3]</strong> — [e.g. large maps with terrain, weather and line of sight.]</span></li>
-      <li><span><strong>[Feature 4]</strong> — [e.g. historically accurate vehicles from [era].]</span></li>
-    </ul>
+    <span class="eyebrow tank-c" data-t="game1.genre">5v5 realistic armoured warfare</span>
+    <h2 id="game1-title" data-t="game1.name">Steel Curtain</h2>
+    <p class="pitch" data-t="game1.pitch">Command your tank in tight 5v5 battles.</p>
+    <ul class="features" data-features="game1.feature"></ul>
     <dl class="facts">
-      <div><dt>STATUS</dt><dd data-t="tank.status">[In development]</dd></div>
-      <div><dt>RELEASE</dt><dd data-t="tank.release">[TBA]</dd></div>
-      <div><dt>PLATFORMS</dt><dd data-t="tank.platforms">[PC]</dd></div>
-      <div><dt>PLAYERS</dt><dd data-t="tank.players">[1–N, online]</dd></div>
-      <div><dt>ENGINE</dt><dd data-t="tank.engine">[Engine]</dd></div>
+      <div data-fact="game1.status"><dt>STATUS</dt><dd></dd></div>
+      <div data-fact="game1.release"><dt>RELEASE</dt><dd></dd></div>
+      <div data-fact="game1.platforms"><dt>PLATFORMS</dt><dd></dd></div>
+      <div data-fact="game1.players"><dt>PLAYERS</dt><dd></dd></div>
+      <div data-fact="game1.engine"><dt>ENGINE</dt><dd></dd></div>
     </dl>
     <div class="ctas">
-      <a href="#" class="btn tank-solid" data-href="tank.steam_url">Wishlist on Steam</a>
-      <button type="button" class="btn tank-line" data-trailer="tank">▶ Watch trailer</button>
-      <a href="#" class="btn ghost" data-href="tank.discord_url">Join Discord</a>
+      <a href="#" class="btn tank-solid" data-href="game1.steam_url">Wishlist on Steam</a>
+      <button type="button" class="btn tank-line" data-trailer="game1">▶ Watch trailer</button>
+      <a href="#" class="btn ghost" data-href="game1.discord_url">Join Discord</a>
     </div>
   </div>
   <div class="gallery reveal">
-    <button type="button" class="shot">KEY ART<img src="images/tank-hero.jpg" alt="Steel Meridian key art" data-alt="{tank.name} key art" onerror="this.remove()"></button>
-    <button type="button" class="shot">SCREENSHOT 1<img src="images/tank-1.jpg" alt="Steel Meridian screenshot 1" data-alt="{tank.name} screenshot 1" onerror="this.remove()"></button>
-    <button type="button" class="shot">SCREENSHOT 2<img src="images/tank-2.jpg" alt="Steel Meridian screenshot 2" data-alt="{tank.name} screenshot 2" onerror="this.remove()"></button>
+    <button type="button" class="shot"><img src="images/tank-hero.jpg" alt="Steel Curtain key art" data-alt="{game1.name} key art" onerror="this.parentNode.remove()"></button>
+    <button type="button" class="shot"><img src="images/tank-1.jpg" alt="Steel Curtain screenshot" data-alt="{game1.name} screenshot" onerror="this.parentNode.remove()"></button>
+    <button type="button" class="shot"><img src="images/tank-2.jpg" alt="Steel Curtain screenshot" data-alt="{game1.name} screenshot" onerror="this.parentNode.remove()"></button>
   </div>
 </section>
 
 <!-- ================= GAME 2 ================= -->
-<section class="game scifi flip" id="scifi" aria-labelledby="scifi-title">
-  <span class="game-index">02 / 02</span>
+<section class="game scifi flip" id="game2" aria-labelledby="game2-title">
   <div class="game-text reveal">
-    <span class="eyebrow scifi-c" data-t="Theatre 02 · {scifi.genre}">Theatre 02 · Sci-fi open world</span>
-    <h2 id="scifi-title" data-t="scifi.name">Nova Expanse</h2>
-    <p class="pitch" data-t="scifi.pitch">[Two or three sentences that sell the world. Where it is, what you pilot, what you fight, and what you are trying to survive.]</p>
-    <ul class="features" data-features="scifi.feature">
-      <li><span><strong>[Feature 1]</strong> — [e.g. a seamless open world: [size] km² of [terrain].]</span></li>
-      <li><span><strong>[Feature 2]</strong> — [e.g. pilot, customise and repair your own machines.]</span></li>
-      <li><span><strong>[Feature 3]</strong> — [e.g. factions that remember what you did.]</span></li>
-      <li><span><strong>[Feature 4]</strong> — [e.g. solo or co-op with up to [N] friends.]</span></li>
-    </ul>
+    <span class="eyebrow scifi-c" data-t="game2.genre">Fantasy open-world RPG</span>
+    <h2 id="game2-title" data-t="game2.name">Hyperborea</h2>
+    <p class="pitch" data-t="game2.pitch">The magical land of Hyperborea awaits.</p>
+    <ul class="features" data-features="game2.feature"></ul>
     <dl class="facts">
-      <div><dt>STATUS</dt><dd data-t="scifi.status">[In development]</dd></div>
-      <div><dt>RELEASE</dt><dd data-t="scifi.release">[TBA]</dd></div>
-      <div><dt>PLATFORMS</dt><dd data-t="scifi.platforms">[PC / Console]</dd></div>
-      <div><dt>PLAYERS</dt><dd data-t="scifi.players">[Solo / co-op]</dd></div>
-      <div><dt>ENGINE</dt><dd data-t="scifi.engine">[Engine]</dd></div>
+      <div data-fact="game2.status"><dt>STATUS</dt><dd></dd></div>
+      <div data-fact="game2.release"><dt>RELEASE</dt><dd></dd></div>
+      <div data-fact="game2.platforms"><dt>PLATFORMS</dt><dd></dd></div>
+      <div data-fact="game2.players"><dt>PLAYERS</dt><dd></dd></div>
+      <div data-fact="game2.engine"><dt>ENGINE</dt><dd></dd></div>
     </dl>
     <div class="ctas">
-      <a href="#" class="btn scifi-solid" data-href="scifi.steam_url">Wishlist on Steam</a>
-      <button type="button" class="btn scifi-line" data-trailer="scifi">▶ Watch trailer</button>
-      <a href="#" class="btn ghost" data-href="scifi.discord_url">Join Discord</a>
+      <a href="#" class="btn scifi-solid" data-href="game2.steam_url">Wishlist on Steam</a>
+      <button type="button" class="btn scifi-line" data-trailer="game2">▶ Watch trailer</button>
+      <a href="#" class="btn ghost" data-href="game2.discord_url">Join Discord</a>
     </div>
   </div>
   <div class="gallery reveal">
-    <button type="button" class="shot">KEY ART<img src="images/scifi-hero.jpg" alt="Nova Expanse key art" data-alt="{scifi.name} key art" onerror="this.remove()"></button>
-    <button type="button" class="shot">SCREENSHOT 1<img src="images/scifi-1.jpg" alt="Nova Expanse screenshot 1" data-alt="{scifi.name} screenshot 1" onerror="this.remove()"></button>
-    <button type="button" class="shot">SCREENSHOT 2<img src="images/scifi-2.jpg" alt="Nova Expanse screenshot 2" data-alt="{scifi.name} screenshot 2" onerror="this.remove()"></button>
+    <button type="button" class="shot"><img src="images/scifi-hero.jpg" alt="Hyperborea key art" data-alt="{game2.name} key art" onerror="this.parentNode.remove()"></button>
+    <button type="button" class="shot"><img src="images/scifi-1.jpg" alt="Hyperborea screenshot" data-alt="{game2.name} screenshot" onerror="this.parentNode.remove()"></button>
+    <button type="button" class="shot"><img src="images/scifi-2.jpg" alt="Hyperborea screenshot" data-alt="{game2.name} screenshot" onerror="this.parentNode.remove()"></button>
   </div>
 </section>
 
-<!-- ================= NEWS ================= -->
-<section class="news" id="news" aria-labelledby="news-title">
+<!-- ================= NEWS (hidden until content.txt has card lines) ================= -->
+<section class="section is-hidden" id="news" aria-labelledby="news-title">
   <div class="section-head">
-    <div><span class="label">// DISPATCHES</span><h2 class="section-title" id="news-title" data-t="news.heading">Latest news</h2></div>
-    <a href="#" class="more-link" data-href="news.view_all_url">VIEW ALL NEWS →</a>
+    <div><span class="label">News</span><h2 class="section-title" id="news-title" data-t="news.heading">Latest news</h2></div>
+    <a href="#" class="more-link" data-href="news.view_all_url">ALL NEWS →</a>
   </div>
-  <div class="cards" id="news-cards">
-    <a href="#" class="card tank reveal">
-      <div class="thumb">SCREENSHOT<img src="images/tank-3.jpg" alt="" onerror="this.remove()"></div>
-      <div class="card-body"><span class="card-tag">Steel Meridian · Dev diary</span><h3>[Dev diary headline]</h3><p>[One-line summary of the post.]</p><time>[YYYY.MM.DD]</time></div>
-    </a>
-    <a href="#" class="card scifi reveal">
-      <div class="thumb">SCREENSHOT<img src="images/scifi-3.jpg" alt="" onerror="this.remove()"></div>
-      <div class="card-body"><span class="card-tag">Nova Expanse · World reveal</span><h3>[World reveal headline]</h3><p>[One-line summary of the post.]</p><time>[YYYY.MM.DD]</time></div>
-    </a>
-    <a href="#careers" class="card studio reveal">
-      <div class="thumb">TEAM PHOTO<img src="images/team.jpg" alt="" onerror="this.remove()"></div>
-      <div class="card-body"><span class="card-tag">Studio · Recruiting</span><h3>[Open role] — enlist</h3><p>[We're growing the team. See open roles below.]</p><time>[YYYY.MM.DD]</time></div>
-    </a>
-  </div>
+  <div class="cards" id="news-cards"></div>
 </section>
 
 <!-- ================= STUDIO ================= -->
-<section class="studio" id="studio" aria-labelledby="studio-title">
-  <div class="studio-text reveal">
-    <span class="label">// THE STUDIO</span>
-    <h2 class="section-title" id="studio-title" data-t="studio.heading">Two fronts. One arsenal of craft.</h2>
-    <div class="studio-paras" id="studio-paras" style="display:contents">
-      <p>[Who you are: Escape Velocity Game Tech Ltd is an independent studio based in [city], founded in [year] by [founders / background].]</p>
-      <p>[What connects the two games: one is grounded and real, the other is far-future, but both take machines, weapons and combat seriously. Say how you work and what you care about.]</p>
+<section class="section" id="studio" aria-labelledby="studio-title">
+  <div class="studio-grid">
+    <div class="studio-text reveal">
+      <span class="label">Studio</span>
+      <h2 class="section-title" id="studio-title" data-t="studio.heading">From the team behind World of Tanks.</h2>
+      <div id="studio-paras" style="display:contents"></div>
+      <div class="stats">
+        <div class="stat" data-stat="studio.founded"><b></b><span>Founded</span></div>
+        <div class="stat" data-stat="studio.team_size" data-stat-label="studio.team_label"><b></b><span>People</span></div>
+        <div class="stat" data-stat="studio.location" data-stat-label="studio.location_label"><b></b><span>Studios</span></div>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b data-t="studio.founded">[Year]</b><span>FOUNDED</span></div>
-      <div class="stat"><b data-t="studio.team_size">[N]</b><span>DEVELOPERS</span></div>
-      <div class="stat"><b data-t="studio.location">[City]</b><span>HEADQUARTERS</span></div>
-    </div>
+    <div class="founders reveal" id="founders" aria-label="Leadership"></div>
   </div>
-  <div class="team-photo reveal">TEAM PHOTO<img src="images/team.jpg" alt="The Escape Velocity team" data-alt="The {company.name} team" onerror="this.remove()"></div>
+  <div class="team-photo reveal"><img src="images/team.jpg" alt="The Escape Velocity team" data-alt="The {company.name} team" onerror="this.parentNode.remove()"></div>
 </section>
 
-<!-- ================= CAREERS ================= -->
-<section class="careers" id="careers" aria-labelledby="careers-title">
-  <div class="careers-intro reveal">
-    <span class="label">// ENLIST</span>
-    <h2 class="section-title" id="careers-title" data-t="careers.heading">Careers</h2>
-    <p data-t="careers.intro">[Why join: a small team, real ownership, two very different games to build. One or two sentences.]</p>
-  </div>
-  <div class="reveal">
-    <ul class="roles" id="roles">
-      <li><a href="#"><span class="role-title">[Role title]<small>[Engineering] · Steel Meridian</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Full-time</span><span class="arrow">→</span></a></li>
-      <li><a href="#"><span class="role-title">[Role title]<small>[Art] · Nova Expanse</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Full-time</span><span class="arrow">→</span></a></li>
-      <li><a href="#"><span class="role-title">[Role title]<small>[Design] · Studio</small></span><span class="role-meta">[Location / Remote]</span><span class="role-meta">Contract</span><span class="arrow">→</span></a></li>
-    </ul>
-    <p class="careers-note">Don't see your role? Send your portfolio to <a href="mailto:" data-mail="careers.email">[careers@yourdomain.com]</a>.</p>
+<!-- ================= CAREERS (hidden until there's a role or a careers email) ================= -->
+<section class="section is-hidden" id="careers" aria-labelledby="careers-title">
+  <div class="careers-grid">
+    <div class="careers-intro reveal">
+      <span class="label">Careers</span>
+      <h2 class="section-title" id="careers-title" data-t="careers.heading">Careers</h2>
+      <p data-t="careers.intro"></p>
+    </div>
+    <div class="reveal">
+      <ul class="roles" id="roles"></ul>
+      <p class="careers-note" id="careers-note"><span id="careers-note-lead">Don't see your role?</span> Send your CV to <a href="#" data-mail="careers.email"></a>.</p>
+    </div>
   </div>
 </section>
 
-<!-- ================= PRESS & CONTACT ================= -->
-<section class="press" id="press" aria-labelledby="press-title">
+<!-- ================= CONTACT (each card shows once its email is filled in) ================= -->
+<section class="section" id="contact" aria-labelledby="contact-title">
   <div class="section-head">
-    <div><span class="label">// COMMS CHANNEL</span><h2 class="section-title" id="press-title" data-t="contact.heading">Press &amp; contact</h2></div>
+    <div><span class="label">Contact</span><h2 class="section-title" id="contact-title" data-t="contact.heading">Contact</h2></div>
   </div>
-  <div class="contact-grid">
+  <div class="contact-grid" id="contact-grid">
     <div class="contact reveal">
-      <span class="label">01</span><h3>Press &amp; media</h3>
+      <h3>Press &amp; media</h3>
       <p>Review keys, interviews, assets and coverage enquiries.</p>
-      <a class="mail" href="mailto:" data-mail="contact.press_email">[press@yourdomain.com]</a>
+      <a class="mail" href="#" data-mail="contact.press_email"></a>
     </div>
     <div class="contact reveal">
-      <span class="label">02</span><h3>Business</h3>
+      <h3>Business</h3>
       <p>Publishing, partnerships, platform and investment enquiries.</p>
-      <a class="mail" href="mailto:" data-mail="contact.business_email">[business@yourdomain.com]</a>
+      <a class="mail" href="#" data-mail="contact.business_email"></a>
     </div>
     <div class="contact reveal">
-      <span class="label">03</span><h3>Player support</h3>
+      <h3>Player support</h3>
       <p>Bugs, account issues and playtest access for both games.</p>
-      <a class="mail" href="mailto:" data-mail="contact.support_email">[support@yourdomain.com]</a>
+      <a class="mail" href="#" data-mail="contact.support_email"></a>
     </div>
   </div>
-  <div class="press-kit reveal">
-    <div><strong>Press kit</strong><span data-t="contact.press_kit_text">Logos, key art, screenshots, fact sheets and trailers for both games.</span></div>
-    <a href="#" class="btn light" data-href="contact.press_kit_url">↓ Download press kit (.zip)</a>
+  <div class="press-kit reveal" id="press-kit">
+    <div><strong>Press kit</strong><span data-t="contact.press_kit_text">Logos, key art, screenshots and fact sheets for both games.</span></div>
+    <a href="#" class="btn light" data-href="contact.press_kit_url">↓ Download press kit</a>
   </div>
 </section>
 
@@ -510,21 +502,20 @@
     <a href="#top" class="footer-logo" aria-label="Back to top">
       <img src="images/logo-white.png" alt="Escape Velocity Game Tech Ltd" data-alt="{company.legal_name}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-text',textContent:'ESCAPE VELOCITY'}))">
     </a>
-    <div class="newsletter">
-      <strong data-t="footer.newsletter_heading">Get mission updates for both games</strong>
-      <span data-t="footer.newsletter_text">Newsletter and Discord. Launches and playtests only.</span>
-      <!-- TODO: connect this form to your mailing list provider (Mailchimp, Buttondown, etc.). It only shows a confirmation for now. -->
-      <form id="newsletter">
-        <label for="email" class="sr-only">Email address</label>
-        <input id="email" type="email" placeholder="you@email.com" autocomplete="email" required>
-        <button type="submit" class="btn light">Subscribe</button>
-        <a href="#" class="btn ghost" data-href="footer.discord_url">Join Discord</a>
-      </form>
+    <div class="follow" id="follow">
+      <strong data-t="footer.follow_heading">Follow development</strong>
+      <span data-t="footer.follow_text">Trailers, playtests and launch news for both games.</span>
+      <div class="ctas">
+        <a href="#" class="btn light" data-href="footer.discord_url">Join Discord</a>
+        <a href="#" class="btn ghost" data-href="footer.youtube_url">YouTube</a>
+        <a href="#" class="btn ghost" data-href="footer.x_url">X</a>
+        <a href="#" class="btn ghost" data-href="footer.steam_url">Steam</a>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="footer-links">
-      <a href="#tank" data-t="tank.name" class="up">STEEL MERIDIAN</a><a href="#scifi" data-t="scifi.name" class="up">NOVA EXPANSE</a><a href="#studio">STUDIO</a><a href="#careers">CAREERS</a><a href="#press">PRESS</a>
+      <a href="#game1" data-t="game1.name" class="up">Steel Curtain</a><a href="#game2" data-t="game2.name" class="up">Hyperborea</a><a href="#studio">STUDIO</a><a href="#careers" data-nav="careers">CAREERS</a><a href="#contact" data-nav="contact">CONTACT</a>
       <a href="#" data-href="footer.privacy_url">PRIVACY</a>
     </div>
     <div class="socials">
@@ -540,10 +531,7 @@
 <!-- ================= TRAILER POPUP ================= -->
 <dialog id="trailer" aria-label="Trailer">
   <button type="button" class="dialog-close" data-close>CLOSE ✕</button>
-  <div class="video">
-    <iframe title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
-    <div class="slate"><b></b><span>TRAILER COMING SOON</span></div>
-  </div>
+  <div class="video"><iframe title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
 </dialog>
 
 <!-- ================= SCREENSHOT LIGHTBOX ================= -->
@@ -559,7 +547,7 @@
   //  You shouldn't need to change anything here. Edit content.txt instead.
   // =====================================================================
   const CONTENT_FILE = 'content.txt';
-  let CONTENT = {};                                       // filled once content.txt loads
+  let CONTENT = {};                                        // filled once content.txt loads
 
   // "key = value" lines → { "section.key": [value, value, ...] }
   function parseContent(txt) {
@@ -577,93 +565,139 @@
     }
     return data;
   }
-  const one = key => (CONTENT[key] || [])[0];           // first value, or undefined
-  const all = key => (CONTENT[key] || []).filter(Boolean);
+  const one = key => (CONTENT[key] || []).find(Boolean);   // first non-empty value
+  const all = key => (CONTENT[key] || []).filter(v => v && v.replace(/\|/g, '').trim());
   const parts = (value, n) => { const p = value.split('|').map(s => s.trim()); while (p.length < n) p.push(''); return p; };
+  // Empty, "#", "TBA", "TBC", "TBD", "N/A", "-" or a [bracketed placeholder] = not decided yet
+  const notSet = v => !v || /^(#|tba|tbc|tbd|n\/?a|-)$/i.test(v.trim()) || /^\[.*\]$/.test(v.trim());
+  // Never let a link from the text file run code
+  const safeUrl = u => (notSet(u) || /^\s*(javascript|data|vbscript):/i.test(u)) ? null : u.trim();
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const hide = (node, yes = true) => node && node.classList.toggle('is-hidden', yes);
+  const visibleChildren = node => [...node.children].filter(c => !c.classList.contains('is-hidden'));
 
-  // "{tank.genre} · {tank.status}" → filled text, or null if a value is missing or empty
+  // "{game1.name} key art" → filled text, or null if a value is missing
   function fill(template) {
     if (!template.includes('{')) return one(template) || null;
     let ok = true;
     const out = template.replace(/\{([\w.]+)\}/g, (_, k) => { const v = one(k); if (!v) ok = false; return v || ''; });
     return ok ? out : null;
   }
-  // Never let a link from the text file run code
-  // "TBA", "TBC", "TBD", "#" or empty = not decided yet
-  const notSet = v => !v || /^(#|tba|tbc|tbd|n\/?a|-)$/i.test(v.trim());
-  const safeUrl = u => (notSet(u) || /^\s*(javascript|data|vbscript):/i.test(u)) ? '#' : u.trim();
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   function applyContent() {
+    // Plain text, image descriptions, big two-line titles
     document.querySelectorAll('[data-t]').forEach(e => { const v = fill(e.dataset.t); if (v != null) e.textContent = v; });
     document.querySelectorAll('[data-alt]').forEach(e => { const v = fill(e.dataset.alt); if (v != null) e.alt = v; });
-    document.querySelectorAll('[data-aria]').forEach(e => { const v = fill(e.dataset.aria); if (v != null) e.setAttribute('aria-label', v); });
-    document.querySelectorAll('[data-href]').forEach(e => {
-      const v = one(e.dataset.href); if (v == null) return;
-      e.href = safeUrl(v);
-      if (/^https?:/i.test(v)) { e.target = '_blank'; e.rel = 'noopener'; }
-    });
-    document.querySelectorAll('[data-mail]').forEach(e => {
-      const v = one(e.dataset.mail); if (!v) return;
-      e.textContent = v; e.href = 'mailto:' + v.replace(/^\[|\]$/g, '');
-    });
-    // Big hero titles: one word per line
     document.querySelectorAll('[data-lines]').forEach(e => {
       const v = one(e.dataset.lines); if (!v) return;
       e.replaceChildren(); v.split(/\s+/).forEach((w, i) => { if (i) e.append(document.createElement('br')); e.append(w); });
     });
 
-    // Feature lists:  feature = Bold title | rest of sentence
-    document.querySelectorAll('[data-features]').forEach(ul => {
-      const items = all(ul.dataset.features); if (!items.length) return;
-      ul.replaceChildren(...items.map(v => {
-        const [title, text] = parts(v, 2);
-        const span = el('span'); span.append(el('strong', null, title));
-        if (text) span.append(' — ' + text);
-        const li = el('li'); li.append(span); return li;
-      }));
+    // Facts and stats: hidden when empty
+    document.querySelectorAll('[data-fact]').forEach(d => {
+      const v = one(d.dataset.fact); d.querySelector('dd').textContent = v || ''; hide(d, !v);
+    });
+    document.querySelectorAll('[data-stat]').forEach(s => {
+      const v = one(s.dataset.stat); s.querySelector('b').textContent = v || ''; hide(s, !v);
+      const label = s.dataset.statLabel && one(s.dataset.statLabel); if (label) s.querySelector('span').textContent = label;
     });
 
-    // News cards:  card = tank|scifi|studio | type | headline | summary | date | link
-    const cards = all('news.card');
-    if (cards.length) {
-      const IMG = { tank: 'images/tank-3.jpg', scifi: 'images/scifi-3.jpg', studio: 'images/team.jpg' };
-      document.getElementById('news-cards').replaceChildren(...cards.map(v => {
-        let [game, type, headline, summary, date, link] = parts(v, 6);
-        game = (game.toLowerCase() in IMG) ? game.toLowerCase() : 'studio';
-        const owner = game === 'studio' ? 'Studio' : (one(game + '.name') || '');
-        const a = el('a', 'card ' + game); a.href = safeUrl(link || '#');
-        const thumb = el('div', 'thumb', game === 'studio' ? 'TEAM PHOTO' : 'SCREENSHOT');
-        const img = el('img'); img.src = IMG[game]; img.alt = ''; img.onerror = () => img.remove(); thumb.append(img);
-        const body = el('div', 'card-body');
-        body.append(el('span', 'card-tag', [owner, type].filter(Boolean).join(' · ')), el('h3', null, headline));
-        if (summary) body.append(el('p', null, summary));
-        if (date) body.append(el('time', null, date));
-        a.append(thumb, body); return a;
+    // Features:  "sentence"  or  "Bold title | sentence"
+    document.querySelectorAll('[data-features]').forEach(ul => {
+      ul.replaceChildren(...all(ul.dataset.features).map(v => {
+        const [a, b] = parts(v, 2);
+        const span = el('span');
+        if (b) { span.append(el('strong', null, a), ' — ' + b); } else span.append(a);
+        const li = el('li'); li.append(span); return li;
       }));
-    }
+      hide(ul, !ul.children.length);
+    });
 
-    // Studio paragraphs
-    const paras = all('studio.paragraph');
-    if (paras.length) document.getElementById('studio-paras').replaceChildren(...paras.map(p => el('p', null, p)));
+    // News cards:  card = game1|game2|studio | type | headline | summary | date | link
+    const cards = all('news.card');
+    const IMG = { game1: 'images/tank-3.jpg', game2: 'images/scifi-3.jpg', studio: 'images/team.jpg' };
+    const STYLE = { game1: 'tank', game2: 'scifi', studio: 'studio' };
+    document.getElementById('news-cards').replaceChildren(...cards.map(v => {
+      let [game, type, headline, summary, date, link] = parts(v, 6);
+      game = game.toLowerCase().replace(/^tank$/, 'game1').replace(/^scifi$/, 'game2');
+      if (!(game in IMG)) game = 'studio';
+      const owner = game === 'studio' ? 'Studio' : (one(game + '.name') || '');
+      const href = safeUrl(link);
+      const card = el(href ? 'a' : 'div', 'card card--' + STYLE[game]);
+      if (href) card.href = href;
+      const thumb = el('div', 'thumb');
+      const img = el('img'); img.src = IMG[game]; img.alt = ''; img.onerror = () => img.remove(); thumb.append(img);
+      const body = el('div', 'card-body');
+      body.append(el('span', 'card-tag', [owner, type].filter(Boolean).join(' · ')), el('h3', null, headline));
+      if (summary) body.append(el('p', null, summary));
+      if (date) body.append(el('time', null, date));
+      card.append(thumb, body); return card;
+    }));
+    hide(document.getElementById('news'), !cards.length);
+
+    // Studio paragraphs and founders
+    document.getElementById('studio-paras').replaceChildren(...all('studio.paragraph').map(p => el('p', null, p)));
+    const founders = document.getElementById('founders');
+    founders.replaceChildren(...all('studio.founder').map(v => {
+      const [name, role, bio] = parts(v, 3);
+      const initials = name.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      const card = el('div', 'founder');
+      const text = el('div'); text.append(el('h3', null, name));
+      if (role) text.append(el('span', 'role', role));
+      if (bio) text.append(el('p', null, bio));
+      card.append(el('div', 'initials', initials), text); return card;
+    }));
+    hide(founders, !founders.children.length);
 
     // Careers:  role = title | discipline | game/team | location | type | link
     const roles = all('careers.role');
-    if (roles.length) {
-      document.getElementById('roles').replaceChildren(...roles.map(v => {
-        const [title, discipline, team, location, type, link] = parts(v, 6);
-        const a = el('a'); a.href = safeUrl(link || '#');
-        const t = el('span', 'role-title', title); t.append(el('small', null, [discipline, team].filter(Boolean).join(' · ')));
-        a.append(t, el('span', 'role-meta', location), el('span', 'role-meta', type), el('span', 'arrow', '→'));
-        const li = el('li'); li.append(a); return li;
-      }));
-    }
+    document.getElementById('roles').replaceChildren(...roles.map(v => {
+      const [title, discipline, team, location, type, link] = parts(v, 6);
+      const a = el('a'); const href = safeUrl(link); if (href) { a.href = href; if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } }
+      const t = el('span', 'role-title', title); t.append(el('small', null, [discipline, team].filter(Boolean).join(' · ')));
+      a.append(t, el('span', 'role-meta', location), el('span', 'role-meta', type), el('span', 'arrow', '→'));
+      const li = el('li'); li.append(a); return li;
+    }));
+    hide(document.getElementById('roles'), !roles.length);
+    document.getElementById('careers-note-lead').textContent = roles.length ? "Don't see your role?" : 'Interested in joining us?';
 
-    // Browser tab title and search description
-    const company = one('company.name'), g1 = one('tank.name'), g2 = one('scifi.name');
+    const company = one('company.name'), g1 = one('game1.name'), g2 = one('game2.name');
     if (company && g1 && g2) document.title = `${company} — ${g1} & ${g2}`;
-    const desc = one('company.description');
-    if (desc) document.querySelector('meta[name="description"]').content = desc;
+  }
+
+  // Runs after content.txt loads (or fails): hide every link, email, button and section that has nothing behind it
+  function hideEmpty() {
+    document.querySelectorAll('[data-href]').forEach(a => {
+      const url = safeUrl(one(a.dataset.href));
+      if (url) { a.href = url; if (/^https?:/i.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } }
+      hide(a, !url);
+    });
+    document.querySelectorAll('[data-mail]').forEach(a => {
+      const v = one(a.dataset.mail); const ok = !notSet(v);
+      if (ok) { a.textContent = v; a.href = 'mailto:' + v; }
+      hide(a.closest('.contact') || a.closest('.careers-note') || a, !ok);
+    });
+    document.querySelectorAll('[data-trailer]').forEach(b => hide(b, notSet(one(b.dataset.trailer + '.trailer_youtube'))));
+
+    // Button rows with nothing left: hide them (the hero shows "Discover the game" instead)
+    document.querySelectorAll('.ctas').forEach(row => {
+      const empty = !visibleChildren(row).length;
+      hide(row, empty);
+      const alt = row.parentNode.querySelector('.learn-more'); if (alt) hide(alt, !empty);
+    });
+    hide(document.getElementById('follow'), document.querySelector('#follow .ctas').classList.contains('is-hidden'));
+
+    // Careers: shown when there's a role or an email
+    const careersShown = !document.getElementById('roles').classList.contains('is-hidden') || !document.getElementById('careers-note').classList.contains('is-hidden');
+    hide(document.getElementById('careers'), !careersShown);
+
+    // Contact: shown when at least one email or the press kit exists
+    const grid = document.getElementById('contact-grid'); hide(grid, !visibleChildren(grid).length);
+    const kit = document.getElementById('press-kit'); hide(kit, kit.querySelector('[data-href]').classList.contains('is-hidden'));
+    hide(document.getElementById('contact'), grid.classList.contains('is-hidden') && kit.classList.contains('is-hidden'));
+
+    // Nav links for hidden sections
+    document.querySelectorAll('[data-nav]').forEach(a => hide(a, document.getElementById(a.dataset.nav).classList.contains('is-hidden')));
   }
 
   function showFileWarning() {
@@ -671,7 +705,7 @@
     box.setAttribute('role', 'status');
     const msg = el('div');
     msg.append(el('b', null, 'Text from content.txt isn\'t loading. '),
-      'Browsers block this when the page is opened by double-clicking the file. Open it with Live Server in VS Code instead (see README). The page is showing its built-in placeholder text.');
+      'Browsers block this when the page is opened by double-clicking the file. Open it with Live Server in VS Code instead (see README). The page is showing its built-in fallback text.');
     const close = el('button', null, '✕'); close.type = 'button'; close.setAttribute('aria-label', 'Dismiss');
     close.onclick = () => box.remove();
     box.append(msg, close); document.body.append(box);
@@ -681,42 +715,28 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(txt => { CONTENT = parseContent(txt); applyContent(); })
     .catch(err => { console.warn('Could not load ' + CONTENT_FILE + ':', err); if (location.protocol === 'file:') showFileWarning(); })
-    .finally(startReveal);
+    .finally(() => { hideEmpty(); startReveal(); });
 
   // ----- Trailer popup (YouTube IDs come from content.txt: trailer_youtube) -----
-  const FALLBACK_TITLES = { tank: 'Steel Meridian', scifi: 'Nova Expanse' };
   const trailer = document.getElementById('trailer');
   const frame = trailer.querySelector('iframe');
-  const slate = trailer.querySelector('.slate');
   document.querySelectorAll('[data-trailer]').forEach(btn => btn.addEventListener('click', () => {
-    const game = btn.dataset.trailer;
-    const id = one(game + '.trailer_youtube');
-    if (!notSet(id)) {
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      frame.hidden = false; slate.hidden = true;
-    } else {
-      slate.querySelector('b').textContent = one(game + '.name') || FALLBACK_TITLES[game] || '';
-      frame.hidden = true; slate.hidden = false;
-    }
+    const id = one(btn.dataset.trailer + '.trailer_youtube');
+    if (notSet(id)) return;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
     trailer.showModal();
   }));
   trailer.addEventListener('close', () => { frame.src = ''; });   // stops the video
 
-  // ----- Screenshot lightbox (only for shots that have a real image) -----
+  // ----- Screenshot lightbox -----
   const lightbox = document.getElementById('lightbox');
   const lbImg = lightbox.querySelector('img');
   const lbCap = lightbox.querySelector('.dialog-caption');
-  document.querySelectorAll('.shot').forEach(shot => {
-    const img = shot.querySelector('img');
-    if (!img) { shot.disabled = true; return; }
-    const mark = () => { if (shot.contains(img)) shot.classList.add('has-img'); else shot.disabled = true; };
-    img.complete ? mark() : (img.addEventListener('load', mark), img.addEventListener('error', () => { shot.disabled = true; }));
-    shot.addEventListener('click', () => {
-      if (!shot.contains(img)) return;
-      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt.toUpperCase();
-      lightbox.showModal();
-    });
-  });
+  document.querySelectorAll('.shot').forEach(shot => shot.addEventListener('click', () => {
+    const img = shot.querySelector('img'); if (!img) return;
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt;
+    lightbox.showModal();
+  }));
 
   // ----- Shared dialog closing: close button or click on the dark backdrop -----
   document.querySelectorAll('dialog').forEach(d => {
@@ -734,12 +754,6 @@
   menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-  // ----- Newsletter (placeholder until connected to a provider) -----
-  document.getElementById('newsletter').addEventListener('submit', e => {
-    e.preventDefault();
-    e.target.querySelector('button').textContent = 'Subscribed ✓';
-  });
 
   // ----- Fade sections in as they scroll into view (runs after the text has loaded) -----
   function startReveal() {
