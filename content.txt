@@ -37,23 +37,21 @@ legal_name = Escape Velocity Game Tech Ltd
 # ---------------------------------------------------------------------
 [game1]
 name = Steel Curtain
-genre = 5v5 realistic armoured warfare
+genre = 5v5 Cold War armoured warfare
 status = Technical prototype
 
 # One sentence under the title on the big split screen
-# TODO: confirm the spelling Makarov prefers in public (Slava / Vyacheslav) and that he's happy with "creator of World of Tanks".
-hero_pitch = Modern 5v5 tank warfare from Slava Makarov, creator of World of Tanks.
+hero_pitch = 1970s–80s tank warfare with modern gameplay, from Slava Makarov, creator of World of Tanks.
 
 # Longer description in the game's own section further down the page
-pitch = Command your tank in tight 5v5 battles. Outmanoeuvre the enemy team, hold the line and capture their base.
+pitch = Take command of authentic Cold War armour in fast, tight 5v5 battles. Outmanoeuvre the enemy team, hold the line and capture their base.
 
 # Feature list. Either just a sentence:
 #   feature = Tight 5v5 team battles
 # or a bold title plus a sentence:
 #   feature = 5v5 battles | Small teams where every tank matters
-# TODO: "modern tank warfare" (hero) and "historically accurate tanks" read as two different eras. Which is it?
-feature = Tight 5v5 team battles where every tank counts
-feature = Realistic, historically accurate tanks
+feature = Authentic, historically accurate tanks from the 1970s and 80s
+feature = Modern, fast-paced gameplay in tight 5v5 team battles
 feature = Built in Unreal Engine 5
 feature = Coming to PlayStation 5 and PC
 
@@ -84,7 +82,6 @@ pitch = The magical land of Hyperborea awaits. Uncover the stories of eras long 
 
 feature = Discover the stories of eras long ended
 feature = Unleash the powers of civilisations past
-# TODO: add two more features (e.g. the world, combat, progression)
 
 release = TBA
 platforms = PS5, PC
@@ -127,7 +124,6 @@ location = Dubai & Cyprus
 location_label = Studios
 
 # Leadership:   founder = Name | Role | one-line background
-# TODO: confirm names, titles and spelling
 founder = Evangelos Georgiou | Co-founder | Former Head of Publishing at Wargaming.
 founder = Slava Makarov | Co-founder | Creator of World of Tanks.
 
