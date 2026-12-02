@@ -124,7 +124,6 @@ paragraph = Escape Velocity Game Tech Ltd is an independent studio founded in 20
 founded = 2023
 team_size = 50
 team_label = People
-location = Dubai & Cyprus
 location_label = Studios
 
 # Leadership:   founder = Name | Role | one-line background
@@ -137,7 +136,7 @@ founder = Slava Makarov | Co-founder | Creator of World of Tanks.
 # ---------------------------------------------------------------------
 [careers]
 heading = Careers
-intro = We're a team of 50 across Dubai and Cyprus building two very different games. We're always keen to hear from great people.
+intro = We're a global team building two very different games. We're always keen to hear from great people.
 
 # role = job title | discipline | which game or team | location | full-time / contract | link to the job post
 # Example (remove the # to use it):
