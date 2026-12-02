@@ -119,7 +119,7 @@ view_all_url =
 heading = From the team behind World of Tanks.
 
 # One line per paragraph
-paragraph = Escape Velocity Game Tech Ltd is an independent studio founded in 2023, with teams in Dubai and Cyprus. We're building two very different games, a competitive tank shooter and a fantasy open-world RPG, with the same care for craft and feel.
+paragraph = Escape Velocity Game Tech Ltd is an independent studio founded in 2023. We're building two very different games, a competitive tank shooter and a fantasy open-world RPG, with the same care for craft and feel.
 
 founded = 2023
 team_size = 50
