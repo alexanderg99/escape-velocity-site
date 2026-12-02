@@ -80,8 +80,12 @@ hero_pitch = Explore a lost world where the history of the past and the future c
 
 pitch = The magical land of Hyperborea awaits. Uncover the stories of eras long ended and wield the powers of civilisations past.
 
-feature = Discover the stories of eras long ended
-feature = Unleash the powers of civilisations past
+
+feature = Distinct civilisations: An interconnected world of unique cultures, each with its own artefacts, weaponry, architecture, aesthetics, language, climate, religion and lore.
+feature = Rich geopolitical history: Inspired by real-world geography and civilisations, with deep-rooted histories and complex political relationships.
+feature = Beyond humanity: A diverse world inhabited by humans, extraterrestrial and reptilian beings.
+feature = A mystical realm: A world infused with spirits, supernatural forces and magical energies.
+
 
 release = TBA
 platforms = PS5, PC
